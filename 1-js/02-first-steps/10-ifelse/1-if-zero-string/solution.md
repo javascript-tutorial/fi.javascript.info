@@ -1,12 +1,12 @@
-**Yes, it will.**
+**Kyllä näytetään.**
 
-Any string except an empty one (and `"0"` is not empty) becomes `true` in the logical context.
+Mikä tahansa merkkijono paitsi tyhjä (eikä `"0"` ole tyhjä) muuttuu totuusarvoyhteydessä arvoksi `true`.
 
-We can run and check:
+Voimme suorittaa koodin ja tarkistaa:
 
 ```js run
 if ("0") {
-  alert( 'Hello' );
+  alert( 'Hei' );
 }
 ```
 

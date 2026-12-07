@@ -2,14 +2,14 @@ importance: 2
 
 ---
 
-# Show the sign
+# Näytä etumerkki
 
-Using `if..else`, write the code which gets a number via `prompt` and then shows in `alert`:
+Kirjoita `if..else`-rakennetta käyttäen koodi, joka kysyy luvun `prompt`-funktiolla ja näyttää sitten `alert`-funktiolla:
 
-- `1`, if the value is greater than zero,
-- `-1`, if less than zero,
-- `0`, if equals zero.
+- `1`, jos arvo on suurempi kuin nolla,
+- `-1`, jos se on pienempi kuin nolla,
+- `0`, jos se on nolla.
 
-In this task we assume that the input is always a number.
+Tässä tehtävässä oletetaan, että syöte on aina luku.
 
 [demo src="if_sign"]
