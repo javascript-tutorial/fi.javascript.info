@@ -1,47 +1,47 @@
-# Comparisons
+# Vertailut
 
-We know many comparison operators from maths.
+Monet vertailuoperaattorit ovat tuttuja matematiikasta.
 
-In JavaScript they are written like this:
+JavaScriptissa ne kirjoitetaan näin:
 
-- Greater/less than: <code>a &gt; b</code>, <code>a &lt; b</code>.
-- Greater/less than or equals: <code>a &gt;= b</code>, <code>a &lt;= b</code>.
-- Equals: `a == b`, please note the double equality sign `==` means the equality test, while a single one `a = b` means an assignment.
-- Not equals: In maths the notation is <code>&ne;</code>, but in JavaScript it's written as <code>a != b</code>.
+- Suurempi/pienempi kuin: <code>a &gt; b</code>, <code>a &lt; b</code>.
+- Suurempi/pienempi tai yhtä suuri kuin: <code>a &gt;= b</code>, <code>a &lt;= b</code>.
+- Yhtä suuri: `a == b`. Huomaa, että kaksinkertainen yhtäsuuruusmerkki `==` tarkoittaa yhtäsuuruuden vertailua, kun taas yksinkertainen `a = b` tarkoittaa sijoitusta.
+- Eri suuri: matematiikassa merkintä on <code>&ne;</code>, mutta JavaScriptissa se kirjoitetaan <code>a != b</code>.
 
-In this article we'll learn more about different types of comparisons, how JavaScript makes them, including important peculiarities.
+Tässä kappaleessa opimme lisää erilaisista vertailuista ja siitä, miten JavaScript tekee ne, tärkeät erikoisuudet mukaan lukien.
 
-At the end you'll find a good recipe to avoid "JavaScript quirks"-related issues.
+Lopussa on hyvä resepti, jolla vältät "JavaScriptin oikkuihin" liittyvät ongelmat.
 
-## Boolean is the result
+## Tulos on totuusarvo
 
-All comparison operators return a boolean value:
+Kaikki vertailuoperaattorit palauttavat totuusarvon:
 
-- `true` -- means "yes", "correct" or "the truth".
-- `false` -- means "no", "wrong" or "not the truth".
+- `true` -- tarkoittaa "kyllä", "oikein" tai "totta".
+- `false` -- tarkoittaa "ei", "väärin" tai "ei totta".
 
-For example:
+Esimerkiksi:
 
 ```js run
-alert( 2 > 1 );  // true (correct)
-alert( 2 == 1 ); // false (wrong)
-alert( 2 != 1 ); // true (correct)
+alert( 2 > 1 );  // true (oikein)
+alert( 2 == 1 ); // false (väärin)
+alert( 2 != 1 ); // true (oikein)
 ```
 
-A comparison result can be assigned to a variable, just like any value:
+Vertailun tuloksen voi sijoittaa muuttujaan kuten minkä tahansa muunkin arvon:
 
 ```js run
-let result = 5 > 4; // assign the result of the comparison
+let result = 5 > 4; // sijoitetaan vertailun tulos
 alert( result ); // true
 ```
 
-## String comparison
+## Merkkijonojen vertailu
 
-To see whether a string is greater than another, JavaScript uses the so-called "dictionary" or "lexicographical" order.
+Kun JavaScript selvittää, onko merkkijono suurempi kuin toinen, se käyttää niin sanottua "sanakirjajärjestystä" eli "leksikografista" järjestystä.
 
-In other words, strings are compared letter-by-letter.
+Toisin sanoen merkkijonoja verrataan kirjain kirjaimelta.
 
-For example:
+Esimerkiksi:
 
 ```js run
 alert( 'Z' > 'A' ); // true
@@ -49,55 +49,55 @@ alert( 'Glow' > 'Glee' ); // true
 alert( 'Bee' > 'Be' ); // true
 ```
 
-The algorithm to compare two strings is simple:
+Kahden merkkijonon vertailun algoritmi on yksinkertainen:
 
-1. Compare the first character of both strings.
-2. If the first character from the first string is greater (or less) than the other string's, then the first string is greater (or less) than the second. We're done.
-3. Otherwise, if both strings' first characters are the same, compare the second characters the same way.
-4. Repeat until the end of either string.
-5. If both strings end at the same length, then they are equal. Otherwise, the longer string is greater.
+1. Verrataan kummankin merkkijonon ensimmäistä merkkiä.
+2. Jos ensimmäisen merkkijonon ensimmäinen merkki on suurempi (tai pienempi) kuin toisen merkkijonon, ensimmäinen merkkijono on suurempi (tai pienempi) kuin toinen. Valmista.
+3. Muuten, jos kummankin merkkijonon ensimmäiset merkit ovat samat, verrataan toisia merkkejä samalla tavalla.
+4. Toistetaan, kunnes jompikumpi merkkijono loppuu.
+5. Jos kumpikin merkkijono loppuu samassa kohdassa, ne ovat yhtä suuret. Muuten pidempi merkkijono on suurempi.
 
-In the first example above, the comparison `'Z' > 'A'` gets to a result at the first step.
+Yllä olevassa ensimmäisessä esimerkissä vertailu `'Z' > 'A'` saa tuloksen heti ensimmäisessä vaiheessa.
 
-The second comparison `'Glow'` and `'Glee'` needs more steps as strings are compared character-by-character:
+Toinen vertailu `'Glow'` ja `'Glee'` vaatii useampia vaiheita, koska merkkijonoja verrataan merkki merkiltä:
 
-1. `G` is the same as `G`.
-2. `l` is the same as `l`.
-3. `o` is greater than `e`. Stop here. The first string is greater.
+1. `G` on sama kuin `G`.
+2. `l` on sama kuin `l`.
+3. `o` on suurempi kuin `e`. Lopetetaan tähän. Ensimmäinen merkkijono on suurempi.
 
-```smart header="Not a real dictionary, but Unicode order"
-The comparison algorithm given above is roughly equivalent to the one used in dictionaries or phone books, but it's not exactly the same.
+```smart header="Ei oikea sanakirja, vaan Unicode-järjestys"
+Yllä kuvattu vertailualgoritmi vastaa suunnilleen sanakirjoissa tai puhelinluetteloissa käytettyä järjestystä, mutta se ei ole täsmälleen sama.
 
-For instance, case matters. A capital letter `"A"` is not equal to the lowercase `"a"`. Which one is greater? The lowercase `"a"`. Why? Because the lowercase character has a greater index in the internal encoding table JavaScript uses (Unicode). We'll get back to specific details and consequences of this in the chapter <info:string>.
+Esimerkiksi kirjainkoolla on merkitystä. Iso kirjain `"A"` ei ole yhtä suuri kuin pieni `"a"`. Kumpi on suurempi? Pieni `"a"`. Miksi? Koska pienellä kirjaimella on suurempi indeksi JavaScriptin käyttämässä sisäisessä merkistötaulukossa (Unicode). Palaamme tämän yksityiskohtiin ja seurauksiin kappaleessa <info:string>.
 ```
 
-## Comparison of different types
+## Eri tyyppien vertailu
 
-When comparing values of different types, JavaScript converts the values to numbers.
+Kun JavaScript vertaa eri tyyppisiä arvoja, se muuntaa arvot luvuiksi.
 
-For example:
+Esimerkiksi:
 
 ```js run
-alert( '2' > 1 ); // true, string '2' becomes a number 2
-alert( '01' == 1 ); // true, string '01' becomes a number 1
+alert( '2' > 1 ); // true, merkkijonosta '2' tulee luku 2
+alert( '01' == 1 ); // true, merkkijonosta '01' tulee luku 1
 ```
 
-For boolean values, `true` becomes `1` and `false` becomes `0`.
+Totuusarvoista `true` muuttuu luvuksi `1` ja `false` luvuksi `0`.
 
-For example:
+Esimerkiksi:
 
 ```js run
 alert( true == 1 ); // true
 alert( false == 0 ); // true
 ```
 
-````smart header="A funny consequence"
-It is possible that at the same time:
+````smart header="Hauska seuraus"
+On mahdollista, että samaan aikaan:
 
-- Two values are equal.
-- One of them is `true` as a boolean and the other one is `false` as a boolean.
+- Kaksi arvoa ovat yhtä suuret.
+- Toinen niistä on totuusarvona `true` ja toinen totuusarvona `false`.
 
-For example:
+Esimerkiksi:
 
 ```js run
 let a = 0;
@@ -109,67 +109,67 @@ alert( Boolean(b) ); // true
 alert(a == b); // true!
 ```
 
-From JavaScript's standpoint, this result is quite normal. An equality check converts values using the numeric conversion (hence `"0"` becomes `0`), while the explicit `Boolean` conversion uses another set of rules.
+JavaScriptin kannalta tämä tulos on aivan normaali. Yhtäsuuruusvertailu muuntaa arvot lukumuunnoksella (siksi `"0"` muuttuu luvuksi `0`), kun taas erillinen `Boolean`-muunnos noudattaa eri sääntöjä.
 ````
 
-## Strict equality
+## Tiukka yhtäsuuruus
 
-A regular equality check `==` has a problem. It cannot differentiate `0` from `false`:
+Tavallisessa yhtäsuuruusvertailussa `==` on ongelma. Se ei pysty erottamaan arvoa `0` arvosta `false`:
 
 ```js run
 alert( 0 == false ); // true
 ```
 
-The same thing happens with an empty string:
+Sama tapahtuu tyhjän merkkijonon kanssa:
 
 ```js run
 alert( '' == false ); // true
 ```
 
-This happens because operands of different types are converted to numbers by the equality operator `==`. An empty string, just like `false`, becomes a zero.
+Näin käy, koska yhtäsuuruusoperaattori `==` muuntaa eri tyyppiset operandit luvuiksi. Tyhjästä merkkijonosta tulee nolla, aivan kuten arvosta `false`.
 
-What to do if we'd like to differentiate `0` from `false`?
+Mitä tehdä, jos haluamme erottaa arvon `0` arvosta `false`?
 
-**A strict equality operator `===` checks the equality without type conversion.**
+**Tiukka yhtäsuuruusoperaattori `===` vertaa yhtäsuuruutta ilman tyyppimuunnosta.**
 
-In other words, if `a` and `b` are of different types, then `a === b` immediately returns `false` without an attempt to convert them.
+Toisin sanoen, jos `a` ja `b` ovat eri tyyppiä, `a === b` palauttaa heti `false` yrittämättä muuntaa niitä.
 
-Let's try it:
+Kokeillaan:
 
 ```js run
-alert( 0 === false ); // false, because the types are different
+alert( 0 === false ); // false, koska tyypit ovat eri
 ```
 
-There is also a "strict non-equality" operator `!==` analogous to `!=`.
+On myös "tiukka erisuuruusoperaattori" `!==`, joka vastaa operaattoria `!=`.
 
-The strict equality operator is a bit longer to write, but makes it obvious what's going on and leaves less room for errors.
+Tiukka yhtäsuuruusoperaattori on vähän pidempi kirjoittaa, mutta siitä näkee selvästi, mitä tapahtuu, ja se jättää vähemmän tilaa virheille.
 
-## Comparison with null and undefined
+## Vertailu arvoihin null ja undefined
 
-There's a non-intuitive behavior when `null` or `undefined` are compared to other values.
+Kun `null` tai `undefined` vertaillaan muihin arvoihin, tulos ei ole aina intuitiivinen.
 
-For a strict equality check `===`
-: These values are different, because each of them is a different type.
+Tiukassa yhtäsuuruusvertailussa `===`
+: Nämä arvot ovat erisuuret, koska kumpikin on eri tyyppiä.
 
     ```js run
     alert( null === undefined ); // false
     ```
 
-For a non-strict check `==`
-: There's a special rule. These two are a "sweet couple": they equal each other (in the sense of `==`), but not any other value.
+Löyhässä vertailussa `==`
+: On erityinen sääntö. Nämä kaksi ovat "suloinen pari": ne ovat yhtä suuret keskenään (operaattorin `==` mielessä), mutta eivät minkään muun arvon kanssa.
 
     ```js run
     alert( null == undefined ); // true
     ```
 
-For maths and other comparisons `< > <= >=`
-: `null/undefined` are converted to numbers: `null` becomes `0`, while `undefined` becomes `NaN`.
+Matemaattisissa ja muissa vertailuissa `< > <= >=`
+: `null/undefined` muunnetaan luvuiksi: `null` muuttuu luvuksi `0`, kun taas `undefined` muuttuu arvoksi `NaN`.
 
-Now let's see some funny things that happen when we apply these rules. And, what's more important, how to not fall into a trap with them.
+Katsotaan nyt muutamaa hassua asiaa, joita tapahtuu, kun näitä sääntöjä sovelletaan. Ja mikä tärkeämpää, miten niiden kanssa ei joudu ansaan.
 
-### Strange result: null vs 0
+### Outo tulos: null ja 0
 
-Let's compare `null` with a zero:
+Verrataan arvoa `null` nollaan:
 
 ```js run
 alert( null > 0 );  // (1) false
@@ -177,15 +177,15 @@ alert( null == 0 ); // (2) false
 alert( null >= 0 ); // (3) *!*true*/!*
 ```
 
-Mathematically, that's strange. The last result states that "`null` is greater than or equal to zero", so in one of the comparisons above it must be `true`, but they are both false.
+Matemaattisesti tämä on outoa. Viimeinen tulos väittää, että "`null` on suurempi tai yhtä suuri kuin nolla", joten jommankumman yllä olevista vertailuista pitäisi olla `true`, mutta molemmat ovat false.
 
-The reason is that an equality check `==` and comparisons `> < >= <=` work differently. Comparisons convert `null` to a number, treating it as `0`. That's why (3) `null >= 0` is true and (1) `null > 0` is false.
+Syy on se, että yhtäsuuruusvertailu `==` ja vertailut `> < >= <=` toimivat eri tavoin. Vertailut muuntavat arvon `null` luvuksi ja käsittelevät sitä lukuna `0`. Siksi (3) `null >= 0` on true ja (1) `null > 0` on false.
 
-On the other hand, the equality check `==` for `undefined` and `null` is defined such that, without any conversions, they equal each other and don't equal anything else. That's why (2) `null == 0` is false.
+Toisaalta yhtäsuuruusvertailu `==` on määritelty arvoille `undefined` ja `null` niin, että ilman mitään muunnoksia ne ovat yhtä suuret keskenään eivätkä ole yhtä suuria minkään muun kanssa. Siksi (2) `null == 0` on false.
 
-### An incomparable undefined
+### Vertailukelvoton undefined
 
-The value `undefined` shouldn't be compared to other values:
+Arvoa `undefined` ei pitäisi verrata muihin arvoihin:
 
 ```js run
 alert( undefined > 0 ); // false (1)
@@ -193,24 +193,24 @@ alert( undefined < 0 ); // false (2)
 alert( undefined == 0 ); // false (3)
 ```
 
-Why does it dislike zero so much? Always false!
+Miksi se inhoaa nollaa niin paljon? Aina false!
 
-We get these results because:
+Saamme nämä tulokset, koska:
 
-- Comparisons `(1)` and `(2)` return `false` because `undefined` gets converted to `NaN` and `NaN` is a special numeric value which returns `false` for all comparisons.
-- The equality check `(3)` returns `false` because `undefined` only equals `null`, `undefined`, and no other value.
+- Vertailut `(1)` ja `(2)` palauttavat `false`, koska `undefined` muunnetaan arvoksi `NaN`, ja `NaN` on erityinen numeerinen arvo, joka palauttaa `false` kaikissa vertailuissa.
+- Yhtäsuuruusvertailu `(3)` palauttaa `false`, koska `undefined` on yhtä suuri vain arvojen `null` ja `undefined` kanssa, eikä minkään muun arvon.
 
-### Avoid problems
+### Vältä ongelmat
 
-Why did we go over these examples? Should we remember these peculiarities all the time? Well, not really. Actually, these tricky things will gradually become familiar over time, but there's a solid way to avoid problems with them:
+Miksi kävimme nämä esimerkit läpi? Pitäisikö nämä erikoisuudet muistaa koko ajan? Ei oikeastaan. Nämä hankalat asiat tulevat ajan mittaan vähitellen tutuiksi, mutta on olemassa varma tapa välttää niihin liittyvät ongelmat:
 
-- Treat any comparison with `undefined/null` except the strict equality `===` with exceptional care.
-- Don't use comparisons `>= > < <=` with a variable which may be `null/undefined`, unless you're really sure of what you're doing. If a variable can have these values, check for them separately.
+- Suhtaudu erityisellä varovaisuudella kaikkiin vertailuihin arvojen `undefined/null` kanssa, paitsi tiukkaan yhtäsuuruusvertailuun `===`.
+- Älä käytä vertailuja `>= > < <=` muuttujan kanssa, joka voi olla `null/undefined`, ellet ole todella varma siitä, mitä teet. Jos muuttujalla voi olla näitä arvoja, tarkista ne erikseen.
 
-## Summary
+## Yhteenveto
 
-- Comparison operators return a boolean value.
-- Strings are compared letter-by-letter in the "dictionary" order.
-- When values of different types are compared, they get converted to numbers (with the exclusion of a strict equality check).
-- The values `null` and `undefined` are equal `==` to themselves and each other, but do not equal any other value.
-- Be careful when using comparisons like `>` or `<` with variables that can occasionally be `null/undefined`. Checking for `null/undefined` separately is a good idea.
+- Vertailuoperaattorit palauttavat totuusarvon.
+- Merkkijonoja verrataan kirjain kirjaimelta "sanakirjajärjestyksessä".
+- Kun eri tyyppisiä arvoja verrataan, ne muunnetaan luvuiksi (paitsi tiukassa yhtäsuuruusvertailussa).
+- Arvot `null` ja `undefined` ovat yhtä suuret `==` itsensä ja toistensa kanssa, mutta eivät minkään muun arvon kanssa.
+- Ole varovainen, kun käytät vertailuja kuten `>` tai `<` muuttujien kanssa, jotka voivat joskus olla `null/undefined`. On hyvä ajatus tarkistaa `null/undefined` erikseen.

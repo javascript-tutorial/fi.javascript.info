@@ -2,9 +2,9 @@ importance: 5
 
 ---
 
-# Comparisons
+# Vertailut
 
-What will be the result for these expressions?
+Mikä on näiden lausekkeiden tulos?
 
 ```js no-beautify
 5 > 4

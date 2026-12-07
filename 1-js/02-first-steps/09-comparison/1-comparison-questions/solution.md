@@ -10,12 +10,12 @@ null == "\n0\n" → false
 null === +"\n0\n" → false
 ```
 
-Some of the reasons:
+Muutamia perusteluja:
 
-1. Obviously, true.
-2. Dictionary comparison, hence false. `"a"` is smaller than `"p"`.
-3. Again, dictionary comparison, first char `"2"` is greater than the first char `"1"`.
-4. Values `null` and `undefined` equal each other only.
-5. Strict equality is strict. Different types from both sides lead to false.
-6. Similar to `(4)`, `null` only equals `undefined`.
-7. Strict equality of different types.
+1. Selvästi tosi.
+2. Sanakirjavertailu, joten epätosi. `"a"` on pienempi kuin `"p"`.
+3. Taas sanakirjavertailu: ensimmäinen merkki `"2"` on suurempi kuin ensimmäinen merkki `"1"`.
+4. Arvot `null` ja `undefined` ovat yhtä suuria vain keskenään.
+5. Tiukka yhtäsuuruus on tiukka. Kun vertailun puolilla on eri tyypit, tulos on epätosi.
+6. Samoin kuin kohdassa `(4)`, `null` on yhtä suuri ainoastaan arvon `undefined` kanssa.
+7. Eri tyyppien tiukka yhtäsuuruus.
