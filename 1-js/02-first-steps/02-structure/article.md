@@ -4,7 +4,7 @@ Ensimmäisenä opiskelemme koodin rakennuspalikoita.
 
 ## Lausekkeet
 
-Lausunnot ovat syntaksirakenteita ja -komentoja, jotka suorittavat toimintoja.
+Lausunnot ovat syntaksirakenteita ja ‑komentoja, jotka suorittavat toimintoja.
 
 Olemme jo nähneet yhden lausekkeen: `alert('Hei maailma!')`, joka näyttää viestin "Hei maailma!".
 
