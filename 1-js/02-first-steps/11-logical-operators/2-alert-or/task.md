@@ -2,9 +2,9 @@ importance: 3
 
 ---
 
-# What's the result of OR'ed alerts?
+# Mikä on OR-operaattorilla yhdistettyjen alert-kutsujen tulos?
 
-What will the code below output?
+Mitä alla oleva koodi tulostaa?
 
 ```js
 alert( alert(1) || 2 || alert(3) );

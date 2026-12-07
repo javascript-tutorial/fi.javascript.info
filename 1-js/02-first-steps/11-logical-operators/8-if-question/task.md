@@ -2,15 +2,15 @@ importance: 5
 
 ---
 
-# A question about "if"
+# Kysymys "if"-lauseesta
 
-Which of these `alert`s are going to execute?
+Mitkä näistä `alert`-kutsuista suoritetaan?
 
-What will the results of the expressions be inside `if(...)`?
+Mitkä ovat lausekkeiden tulokset `if(...)`-ehtojen sisällä?
 
 ```js
-if (-1 || 0) alert( 'first' );
-if (-1 && 0) alert( 'second' );
-if (null || -1 && 1) alert( 'third' );
+if (-1 || 0) alert( 'ensimmäinen' );
+if (-1 && 0) alert( 'toinen' );
+if (null || -1 && 1) alert( 'kolmas' );
 ```
 

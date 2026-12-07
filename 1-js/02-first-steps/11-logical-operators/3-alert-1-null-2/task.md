@@ -2,9 +2,9 @@ importance: 5
 
 ---
 
-# What is the result of AND?
+# Mikä on AND-operaation tulos?
 
-What is this code going to show?
+Mitä tämä koodi näyttää?
 
 ```js
 alert( 1 && null && 2 );

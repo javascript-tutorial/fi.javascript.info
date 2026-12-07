@@ -1,20 +1,20 @@
-The answer: the first and the third will execute.
+Vastaus: ensimmäinen ja kolmas suoritetaan.
 
-Details:
+Yksityiskohdat:
 
 ```js run
-// Runs.
-// The result of -1 || 0 = -1, truthy
-if (-1 || 0) alert( 'first' );
+// Suoritetaan.
+// Lausekkeen -1 || 0 tulos = -1, tulkitaan todeksi
+if (-1 || 0) alert( 'ensimmäinen' );
 
-// Doesn't run
-// -1 && 0 = 0, falsy
-if (-1 && 0) alert( 'second' );
+// Ei suoriteta
+// -1 && 0 = 0, tulkitaan epätodeksi
+if (-1 && 0) alert( 'toinen' );
 
-// Executes
-// Operator && has a higher precedence than ||
-// so -1 && 1 executes first, giving us the chain:
+// Suoritetaan
+// Operaattorilla && on korkeampi etusija kuin operaattorilla ||,
+// joten -1 && 1 suoritetaan ensin, jolloin saadaan ketju:
 // null || -1 && 1  ->  null || 1  ->  1
-if (null || -1 && 1) alert( 'third' );
+if (null || -1 && 1) alert( 'kolmas' );
 ```
 

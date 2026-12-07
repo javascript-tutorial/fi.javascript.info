@@ -1,25 +1,25 @@
 
 
 ```js run demo
-let userName = prompt("Who's there?", '');
+let userName = prompt("Kuka siellä?", '');
 
 if (userName === 'Admin') {
 
-  let pass = prompt('Password?', '');
+  let pass = prompt('Salasana?', '');
 
   if (pass === 'TheMaster') {
-    alert( 'Welcome!' );
+    alert( 'Tervetuloa!' );
   } else if (pass === '' || pass === null) {
-    alert( 'Canceled' );
+    alert( 'Peruttu' );
   } else {
-    alert( 'Wrong password' );
+    alert( 'Väärä salasana' );
   }
 
 } else if (userName === '' || userName === null) {
-  alert( 'Canceled' );
+  alert( 'Peruttu' );
 } else {
-  alert( "I don't know you" );
+  alert( "En tunne sinua" );
 }
 ```
 
-Note the vertical indents inside the `if` blocks. They are technically not required, but make the code more readable.
+Huomaa pystysuuntaiset välit `if`-lohkojen sisällä. Ne eivät ole teknisesti pakollisia, mutta tekevät koodista luettavampaa.

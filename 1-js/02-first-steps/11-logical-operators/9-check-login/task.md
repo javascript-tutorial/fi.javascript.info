@@ -2,24 +2,24 @@ importance: 3
 
 ---
 
-# Check the login
+# Tarkista kirjautuminen
 
-Write the code which asks for a login with `prompt`.
+Kirjoita koodi, joka kysyy käyttäjätunnusta `prompt`-funktiolla.
 
-If the visitor enters `"Admin"`, then `prompt` for a password, if the input is an empty line or `key:Esc` -- show "Canceled", if it's another string -- then show "I don't know you".
+Jos vierailija syöttää `"Admin"`, kysy salasanaa `prompt`-funktiolla. Jos syöte on tyhjä rivi tai `key:Esc`, näytä "Peruttu". Jos se on jokin muu merkkijono, näytä "En tunne sinua".
 
-The password is checked as follows:
+Salasana tarkistetaan seuraavasti:
 
-- If it equals "TheMaster", then show "Welcome!",
-- Another string -- show "Wrong password",
-- For an empty string or cancelled input, show "Canceled"
+- Jos se on "TheMaster", näytä "Tervetuloa!",
+- Jokin muu merkkijono: näytä "Väärä salasana",
+- Tyhjällä merkkijonolla tai perutulla syötteellä näytä "Peruttu"
 
-The schema:
+Kaavio:
 
 ![](ifelse_task.svg)
 
-Please use nested `if` blocks. Mind the overall readability of the code.
+Käytä sisäkkäisiä `if`-lohkoja. Kiinnitä huomiota koodin yleiseen luettavuuteen.
 
-Hint:  passing an empty input to a prompt returns an empty string `''`. Pressing `key:ESC` during a prompt returns `null`.
+Vihje: kun kehotteeseen syötetään tyhjä syöte, se palauttaa tyhjän merkkijonon `''`. Näppäimen `key:ESC` painaminen kehotteessa palauttaa `null`.
 
 [demo]

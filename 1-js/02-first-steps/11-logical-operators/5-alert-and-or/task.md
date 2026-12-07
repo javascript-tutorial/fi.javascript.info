@@ -2,9 +2,9 @@ importance: 5
 
 ---
 
-# The result of OR AND OR
+# Lausekkeen OR AND OR tulos
 
-What will the result be?
+Mikä on tulos?
 
 ```js
 alert( null || 2 && 3 || 4 );
