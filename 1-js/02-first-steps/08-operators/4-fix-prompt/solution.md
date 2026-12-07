@@ -1,32 +1,32 @@
-The reason is that prompt returns user input as a string.
+Syy on se, että prompt palauttaa käyttäjän syötteen merkkijonona.
 
-So variables have values `"1"` and `"2"` respectively.
+Muuttujien arvot ovat siis `"1"` ja `"2"`.
 
 ```js run
-let a = "1"; // prompt("First number?", 1);
-let b = "2"; // prompt("Second number?", 2);
+let a = "1"; // prompt("Ensimmäinen luku?", 1);
+let b = "2"; // prompt("Toinen luku?", 2);
 
 alert(a + b); // 12
 ```
 
-What we should do is to convert strings to numbers before `+`. For example, using `Number()` or prepending them with `+`.
+Merkkijonot täytyy muuntaa luvuiksi ennen `+`:aa. Sen voi tehdä esimerkiksi funktiolla `Number()` tai lisäämällä niiden eteen `+`.
 
-For example, right before `prompt`:
+Esimerkiksi heti `prompt`-kutsun edessä:
 
 ```js run
-let a = +prompt("First number?", 1);
-let b = +prompt("Second number?", 2);
+let a = +prompt("Ensimmäinen luku?", 1);
+let b = +prompt("Toinen luku?", 2);
 
 alert(a + b); // 3
 ```
 
-Or in the `alert`:
+Tai `alert`-kutsussa:
 
 ```js run
-let a = prompt("First number?", 1);
-let b = prompt("Second number?", 2);
+let a = prompt("Ensimmäinen luku?", 1);
+let b = prompt("Toinen luku?", 2);
 
 alert(+a + +b); // 3
 ```
 
-Using both unary and binary `+` in the latest code. Looks funny, doesn't it?
+Viimeisessä koodissa käytetään sekä unaarista että binääristä `+`:aa. Näyttää hassulta, vai mitä?

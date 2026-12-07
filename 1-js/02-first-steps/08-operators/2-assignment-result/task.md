@@ -2,9 +2,9 @@ importance: 3
 
 ---
 
-# Assignment result
+# Sijoituksen tulos
 
-What are the values of `a` and `x` after the code below?
+Mitkä ovat muuttujien `a` ja `x` arvot alla olevan koodin jälkeen?
 
 ```js
 let a = 2;
