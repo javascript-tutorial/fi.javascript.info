@@ -124,7 +124,7 @@ alert( `Hei, *!*${name}*/!*!` ); // Hei, John!
 alert( `tulos on *!*${1 + 2}*/!*` ); // tulos on 3
 ```
 
-Merkintöjen `${…}` sisällä oleva lauseke arvioidaan, ja tuloksesta tulee osa merkkijonoa. Sinne voi laittaa mitä tahansa: muuttujan kuten `name`, laskutoimituksen kuten `1 + 2` tai jotain monimutkaisempaa.
+Merkintöjen `${…}` sisällä oleva lauseke lasketaan, ja tuloksesta tulee osa merkkijonoa. Sinne voi laittaa mitä tahansa: muuttujan kuten `name`, laskutoimituksen kuten `1 + 2` tai jotain monimutkaisempaa.
 
 Huomaa, että tämä onnistuu vain takahipsujen kanssa. Muissa lainausmerkeissä tällaista upotusta ei ole!
 ```js run

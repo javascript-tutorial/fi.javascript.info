@@ -9,7 +9,7 @@ Katsotaan ensin, miten saamme liitettyä skriptin nettisivuun. Palvelinpuolen ym
 
 ## "script" tunniste
 
-JavaScript -ohjelmia voi sijoittaa lähes minne tahansa HTML-dokumenttiin käyttämällä `<script>` tunnistetta.
+JavaScript-ohjelmia voi sijoittaa lähes minne tahansa HTML-dokumenttiin käyttämällä `<script>` tunnistetta.
 
 Esimerkiksi:
 
