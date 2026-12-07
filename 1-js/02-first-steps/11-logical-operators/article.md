@@ -1,24 +1,24 @@
-# Logical operators
+# Loogiset operaattorit
 
-There are four logical operators in JavaScript: `||` (OR), `&&` (AND), `!` (NOT), `??` (Nullish Coalescing). Here we cover the first three, the `??` operator is in the next article.
+JavaScriptissa on neljä loogista operaattoria: `||` (OR, TAI), `&&` (AND, JA), `!` (NOT, EI) ja `??` (Nullish Coalescing). Käsittelemme tässä kolme ensimmäistä, ja `??`-operaattori on vuorossa seuraavassa kappaleessa.
 
-Although they are called "logical", they can be applied to values of any type, not only boolean. Their result can also be of any type.
+Vaikka niitä kutsutaan "loogisiksi", niitä voi käyttää minkä tahansa tyyppisten arvojen kanssa, ei vain totuusarvojen. Myös niiden tulos voi olla mitä tahansa tyyppiä.
 
-Let's see the details.
+Katsotaan yksityiskohtia.
 
 ## || (OR)
 
-The "OR" operator is represented with two vertical line symbols:
+"OR"-operaattori merkitään kahdella pystyviivalla:
 
 ```js
 result = a || b;
 ```
 
-In classical programming, the logical OR is meant to manipulate boolean values only. If any of its arguments are `true`, it returns `true`, otherwise it returns `false`.
+Perinteisessä ohjelmoinnissa looginen OR on tarkoitettu vain totuusarvojen käsittelyyn. Jos yksikin sen argumenteista on `true`, se palauttaa `true`, muuten se palauttaa `false`.
 
-In JavaScript, the operator is a little bit trickier and more powerful. But first, let's see what happens with boolean values.
+JavaScriptissa operaattori on hieman monimutkaisempi ja tehokkaampi. Katsotaan kuitenkin ensin, mitä totuusarvoille tapahtuu.
 
-There are four possible logical combinations:
+Mahdollisia loogisia yhdistelmiä on neljä:
 
 ```js run
 alert( true || true );   // true
@@ -27,21 +27,21 @@ alert( true || false );  // true
 alert( false || false ); // false
 ```
 
-As we can see, the result is always `true` except for the case when both operands are `false`.
+Kuten näemme, tulos on aina `true`, paitsi silloin, kun molemmat operandit ovat `false`.
 
-If an operand is not a boolean, it's converted to a boolean for the evaluation.
+Jos operandi ei ole totuusarvo, se muunnetaan laskentaa varten totuusarvoksi.
 
-For instance, the number `1` is treated as `true`, the number `0` as `false`:
+Esimerkiksi luku `1` tulkitaan arvoksi `true` ja luku `0` arvoksi `false`:
 
 ```js run
-if (1 || 0) { // works just like if( true || false )
-  alert( 'truthy!' );
+if (1 || 0) { // toimii aivan kuin if( true || false )
+  alert( 'todeksi tulkittava!' );
 }
 ```
 
-Most of the time, OR `||` is used in an `if` statement to test if *any* of the given conditions is `true`.
+Useimmiten OR-operaattoria `||` käytetään `if`-lauseessa tarkistamaan, onko *mikä tahansa* annetuista ehdoista `true`.
 
-For example:
+Esimerkiksi:
 
 ```js run
 let hour = 9;
@@ -49,61 +49,61 @@ let hour = 9;
 *!*
 if (hour < 10 || hour > 18) {
 */!*
-  alert( 'The office is closed.' );
+  alert( 'Toimisto on suljettu.' );
 }
 ```
 
-We can pass more conditions:
+Ehtoja voi antaa useampiakin:
 
 ```js run
 let hour = 12;
 let isWeekend = true;
 
 if (hour < 10 || hour > 18 || isWeekend) {
-  alert( 'The office is closed.' ); // it is the weekend
+  alert( 'Toimisto on suljettu.' ); // on viikonloppu
 }
 ```
 
-## OR "||" finds the first truthy value [#or-finds-the-first-truthy-value]
+## OR "||" löytää ensimmäisen todeksi tulkittavan arvon [#or-finds-the-first-truthy-value]
 
-The logic described above is somewhat classical. Now, let's bring in the "extra" features of JavaScript.
+Edellä kuvattu logiikka on tavallaan perinteistä. Otetaan nyt mukaan JavaScriptin "lisäominaisuudet".
 
-The extended algorithm works as follows.
+Laajennettu algoritmi toimii seuraavasti.
 
-Given multiple OR'ed values:
+Kun arvoja on useita OR-operaattorilla yhdistettyinä:
 
 ```js
 result = value1 || value2 || value3;
 ```
 
-The OR `||` operator does the following:
+OR-operaattori `||` tekee seuraavaa:
 
-- Evaluates operands from left to right.
-- For each operand, converts it to boolean. If the result is `true`, stops and returns the original value of that operand.
-- If all operands have been evaluated (i.e. all were `false`), returns the last operand.
+- Käy läpi operandit vasemmalta oikealle.
+- Muuntaa jokaisen operandin totuusarvoksi. Jos tulos on `true`, se lopettaa ja palauttaa kyseisen operandin alkuperäisen arvon.
+- Jos kaikki operandit on käyty läpi (eli kaikki olivat `false`), se palauttaa viimeisen operandin.
 
-A value is returned in its original form, without the conversion.
+Arvo palautetaan alkuperäisessä muodossaan ilman muunnosta.
 
-In other words, a chain of OR `||` returns the first truthy value or the last one if no truthy value is found.
+Toisin sanoen OR-operaattoreiden `||` ketju palauttaa ensimmäisen todeksi tulkittavan (engl. truthy) arvon tai viimeisen arvon, jos todeksi tulkittavaa arvoa ei löydy.
 
-For instance:
+Esimerkiksi:
 
 ```js run
-alert( 1 || 0 ); // 1 (1 is truthy)
+alert( 1 || 0 ); // 1 (1 tulkitaan todeksi)
 
-alert( null || 1 ); // 1 (1 is the first truthy value)
-alert( null || 0 || 1 ); // 1 (the first truthy value)
+alert( null || 1 ); // 1 (1 on ensimmäinen todeksi tulkittava arvo)
+alert( null || 0 || 1 ); // 1 (ensimmäinen todeksi tulkittava arvo)
 
-alert( undefined || null || 0 ); // 0 (all falsy, returns the last value)
+alert( undefined || null || 0 ); // 0 (kaikki tulkitaan epätodeksi, palauttaa viimeisen arvon)
 ```
 
-This leads to some interesting usage compared to a "pure, classical, boolean-only OR".
+Tämä mahdollistaa kiinnostavia käyttötapoja verrattuna "puhtaaseen, perinteiseen, vain totuusarvoja käsittelevään OR-operaattoriin".
 
-1. **Getting the first truthy value from a list of variables or expressions.**
+1. **Ensimmäisen todeksi tulkittavan arvon hakeminen muuttujien tai lausekkeiden joukosta.**
 
-    For instance, we have `firstName`, `lastName` and `nickName` variables, all optional (i.e. can be undefined or have falsy values).
+    Meillä on esimerkiksi muuttujat `firstName`, `lastName` ja `nickName`, jotka ovat kaikki valinnaisia (eli ne voivat olla määrittelemättömiä tai niissä voi olla epätodeksi tulkittava (engl. falsy) arvo).
 
-    Let's use OR `||` to choose the one that has the data and show it (or `"Anonymous"` if nothing set):
+    Valitaan OR-operaattorilla `||` se, jossa on tietoa, ja näytetään se (tai `"Nimetön"`, jos mitään ei ole asetettu):
 
     ```js run
     let firstName = "";
@@ -111,40 +111,40 @@ This leads to some interesting usage compared to a "pure, classical, boolean-onl
     let nickName = "SuperCoder";
 
     *!*
-    alert( firstName || lastName || nickName || "Anonymous"); // SuperCoder
+    alert( firstName || lastName || nickName || "Nimetön"); // SuperCoder
     */!*
     ```
 
-    If all variables were falsy, `"Anonymous"` would show up.
+    Jos kaikki muuttujat olisivat epätodeksi tulkittavia, näkyisi `"Nimetön"`.
 
-2. **Short-circuit evaluation.**
+2. **Oikopolkulaskenta.**
 
-    Another feature of OR `||` operator is the so-called "short-circuit" evaluation.
+    Toinen OR-operaattorin `||` ominaisuus on niin sanottu oikopolkulaskenta (engl. short-circuit evaluation).
 
-    It means that `||` processes its arguments until the first truthy value is reached, and then the value is returned immediately, without even touching the other argument.
+    Se tarkoittaa, että `||` käsittelee argumenttejaan, kunnes se löytää ensimmäisen todeksi tulkittavan arvon, ja palauttaa sen heti koskematta lainkaan muihin argumentteihin.
 
-    The importance of this feature becomes obvious if an operand isn't just a value, but an expression with a side effect, such as a variable assignment or a function call.
+    Ominaisuuden merkitys tulee selväksi, jos operandi ei ole pelkkä arvo vaan lauseke, jolla on sivuvaikutus, esimerkiksi muuttujaan sijoittaminen tai funktion kutsu.
 
-    In the example below, only the second message is printed:
+    Alla olevassa esimerkissä tulostetaan vain toinen viesti:
 
     ```js run no-beautify
-    *!*true*/!* || alert("not printed");
-    *!*false*/!* || alert("printed");
+    *!*true*/!* || alert("ei tulosteta");
+    *!*false*/!* || alert("tulostetaan");
     ```
 
-    In the first line, the OR `||` operator stops the evaluation immediately upon seeing `true`, so the `alert` isn't run.
+    Ensimmäisellä rivillä OR-operaattori `||` lopettaa läpikäynnin heti nähdessään arvon `true`, joten `alert` jää suorittamatta.
 
-    Sometimes, people use this feature to execute commands only if the condition on the left part is falsy.
+    Joskus tätä ominaisuutta käytetään komentojen suorittamiseen vain silloin, kun vasemmanpuoleinen ehto tulkitaan epätodeksi.
 
 ## && (AND)
 
-The AND operator is represented with two ampersands `&&`:
+AND-operaattori merkitään kahdella et-merkillä `&&`:
 
 ```js
 result = a && b;
 ```
 
-In classical programming, AND returns `true` if both operands are truthy and `false` otherwise:
+Perinteisessä ohjelmoinnissa AND palauttaa `true`, jos molemmat operandit tulkitaan todeksi, ja muuten `false`:
 
 ```js run
 alert( true && true );   // true
@@ -153,137 +153,137 @@ alert( true && false );  // false
 alert( false && false ); // false
 ```
 
-An example with `if`:
+Esimerkki `if`-lauseen kanssa:
 
 ```js run
 let hour = 12;
 let minute = 30;
 
 if (hour == 12 && minute == 30) {
-  alert( 'The time is 12:30' );
+  alert( 'Kello on 12:30' );
 }
 ```
 
-Just as with OR, any value is allowed as an operand of AND:
+Samoin kuin OR-operaattorilla, AND-operaattorin operandina voi olla mikä tahansa arvo:
 
 ```js run
-if (1 && 0) { // evaluated as true && false
-  alert( "won't work, because the result is falsy" );
+if (1 && 0) { // lasketaan kuin true && false
+  alert( "ei toimi, koska tulos tulkitaan epätodeksi" );
 }
 ```
 
 
-## AND "&&" finds the first falsy value
+## AND "&&" löytää ensimmäisen epätodeksi tulkittavan arvon
 
-Given multiple AND'ed values:
+Kun arvoja on useita AND-operaattorilla yhdistettyinä:
 
 ```js
 result = value1 && value2 && value3;
 ```
 
-The AND `&&` operator does the following:
+AND-operaattori `&&` tekee seuraavaa:
 
-- Evaluates operands from left to right.
-- For each operand, converts it to a boolean. If the result is `false`, stops and returns the original value of that operand.
-- If all operands have been evaluated (i.e. all were truthy), returns the last operand.
+- Käy läpi operandit vasemmalta oikealle.
+- Muuntaa jokaisen operandin totuusarvoksi. Jos tulos on `false`, se lopettaa ja palauttaa kyseisen operandin alkuperäisen arvon.
+- Jos kaikki operandit on käyty läpi (eli kaikki tulkittiin todeksi), se palauttaa viimeisen operandin.
 
-In other words, AND returns the first falsy value or the last value if none were found.
+Toisin sanoen AND palauttaa ensimmäisen epätodeksi tulkittavan arvon tai viimeisen arvon, jos epätodeksi tulkittavaa ei löytynyt.
 
-The rules above are similar to OR. The difference is that AND returns the first *falsy* value while OR returns the first *truthy* one.
+Säännöt ovat samankaltaiset kuin OR-operaattorilla. Erona on, että AND palauttaa ensimmäisen *epätodeksi tulkittavan* arvon, kun taas OR palauttaa ensimmäisen *todeksi tulkittavan*.
 
-Examples:
+Esimerkkejä:
 
 ```js run
-// if the first operand is truthy,
-// AND returns the second operand:
+// jos ensimmäinen operandi tulkitaan todeksi,
+// AND palauttaa toisen operandin:
 alert( 1 && 0 ); // 0
 alert( 1 && 5 ); // 5
 
-// if the first operand is falsy,
-// AND returns it. The second operand is ignored
+// jos ensimmäinen operandi tulkitaan epätodeksi,
+// AND palauttaa sen. Toinen operandi jätetään huomiotta
 alert( null && 5 ); // null
-alert( 0 && "no matter what" ); // 0
+alert( 0 && "ihan sama mikä" ); // 0
 ```
 
-We can also pass several values in a row. See how the first falsy one is returned:
+Voimme myös antaa useita arvoja peräkkäin. Katso, miten ensimmäinen epätodeksi tulkittava palautetaan:
 
 ```js run
 alert( 1 && 2 && null && 3 ); // null
 ```
 
-When all values are truthy, the last value is returned:
+Kun kaikki arvot tulkitaan todeksi, palautetaan viimeinen arvo:
 
 ```js run
-alert( 1 && 2 && 3 ); // 3, the last one
+alert( 1 && 2 && 3 ); // 3, viimeinen
 ```
 
-````smart header="Precedence of AND `&&` is higher than OR `||`"
-The precedence of AND `&&` operator is higher than OR `||`.
+````smart header="AND `&&` on etusijaltaan korkeampi kuin OR `||`"
+AND-operaattorin `&&` etusija (engl. precedence) on korkeampi kuin OR-operaattorin `||`.
 
-So the code `a && b || c && d` is essentially the same as if the `&&` expressions were in parentheses: `(a && b) || (c && d)`.
+Koodi `a && b || c && d` on siis käytännössä sama kuin jos `&&`-lausekkeet olisivat sulkeissa: `(a && b) || (c && d)`.
 ````
 
-````warn header="Don't replace `if` with `||` or `&&`"
-Sometimes, people use the AND `&&` operator as a "shorter way to write `if`".
+````warn header="Älä korvaa `if`-lausetta `||`- tai `&&`-operaattorilla"
+Joskus AND-operaattoria `&&` käytetään "lyhyempänä tapana kirjoittaa `if`".
 
-For instance:
-
-```js run
-let x = 1;
-
-(x > 0) && alert( 'Greater than zero!' );
-```
-
-The action in the right part of `&&` would execute only if the evaluation reaches it. That is, only if `(x > 0)` is true.
-
-So we basically have an analogue for:
+Esimerkiksi:
 
 ```js run
 let x = 1;
 
-if (x > 0) alert( 'Greater than zero!' );
+(x > 0) && alert( 'Suurempi kuin nolla!' );
 ```
 
-Although, the variant with `&&` appears shorter, `if` is more obvious and tends to be a little bit more readable. So we recommend using every construct for its purpose: use `if` if we want `if` and use `&&` if we want AND.
+Operaattorin `&&` oikealla puolella oleva toiminto suoritetaan vain, jos läpikäynti ehtii sinne asti. Eli vain jos `(x > 0)` on tosi.
+
+Kyseessä on siis käytännössä vastine tälle:
+
+```js run
+let x = 1;
+
+if (x > 0) alert( 'Suurempi kuin nolla!' );
+```
+
+Vaikka `&&`-versio näyttää lyhyemmältä, `if` on selkeämpi ja yleensä hieman luettavampi. Suosittelemme siksi käyttämään jokaista rakennetta sen omaan tarkoitukseen: `if`-lausetta, kun haluamme `if`-lauseen, ja `&&`-operaattoria, kun haluamme AND-operaation.
 ````
 
 
 ## ! (NOT)
 
-The boolean NOT operator is represented with an exclamation sign `!`.
+Looginen NOT-operaattori merkitään huutomerkillä `!`.
 
-The syntax is pretty simple:
+Syntaksi on melko yksinkertainen:
 
 ```js
 result = !value;
 ```
 
-The operator accepts a single argument and does the following:
+Operaattori ottaa yhden argumentin ja tekee seuraavaa:
 
-1. Converts the operand to boolean type: `true/false`.
-2. Returns the inverse value.
+1. Muuntaa operandin totuusarvotyyppiin: `true/false`.
+2. Palauttaa käänteisen arvon.
 
-For instance:
+Esimerkiksi:
 
 ```js run
 alert( !true ); // false
 alert( !0 ); // true
 ```
 
-A double NOT `!!` is sometimes used for converting a value to boolean type:
+Kaksinkertaista NOT-operaattoria `!!` käytetään joskus arvon muuntamiseen totuusarvoksi:
 
 ```js run
-alert( !!"non-empty string" ); // true
+alert( !!"ei-tyhjä merkkijono" ); // true
 alert( !!null ); // false
 ```
 
-That is, the first NOT converts the value to boolean and returns the inverse, and the second NOT inverses it again. In the end, we have a plain value-to-boolean conversion.
+Ensimmäinen NOT siis muuntaa arvon totuusarvoksi ja palauttaa sen käänteisarvon, ja toinen NOT kääntää sen uudelleen. Lopputuloksena on tavallinen muunnos arvosta totuusarvoksi.
 
-There's a little more verbose way to do the same thing -- a built-in `Boolean` function:
+Saman voi tehdä hieman pidemmin kirjoitettuna sisäänrakennetulla `Boolean`-funktiolla:
 
 ```js run
-alert( Boolean("non-empty string") ); // true
+alert( Boolean("ei-tyhjä merkkijono") ); // true
 alert( Boolean(null) ); // false
 ```
 
-The precedence of NOT `!` is the highest of all logical operators, so it always executes first, before `&&` or `||`.
+NOT-operaattorilla `!` on kaikista loogisista operaattoreista korkein etusija, joten se suoritetaan aina ensin, ennen operaattoreita `&&` tai `||`.

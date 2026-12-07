@@ -2,9 +2,9 @@ importance: 3
 
 ---
 
-# What is the result of AND'ed alerts?
+# Mikä on AND-operaattorilla yhdistettyjen alert-kutsujen tulos?
 
-What will this code show?
+Mitä tämä koodi näyttää?
 
 ```js
 alert( alert(1) && alert(2) );

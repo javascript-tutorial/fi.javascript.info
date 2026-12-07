@@ -1,16 +1,16 @@
-The answer: `3`.
+Vastaus: `3`.
 
 ```js run
 alert( null || 2 && 3 || 4 );
 ```
 
-The precedence of AND `&&` is higher than `||`, so it executes first.
+AND-operaattorin `&&` etusija on korkeampi kuin operaattorin `||`, joten se suoritetaan ensin.
 
-The result of `2 && 3 = 3`, so the expression becomes:
+Lausekkeen `2 && 3` tulos on `3`, joten lauseke muuttuu muotoon:
 
 ```
 null || 3 || 4
 ```
 
-Now the result is the first truthy value: `3`.
+Nyt tulos on ensimmäinen todeksi tulkittava arvo: `3`.
 

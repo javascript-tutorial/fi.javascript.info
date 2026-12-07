@@ -2,9 +2,9 @@ importance: 5
 
 ---
 
-# What's the result of OR?
+# Mikä on OR-operaation tulos?
 
-What is the code below going to output?
+Mitä alla oleva koodi tulostaa?
 
 ```js
 alert( null || 2 || undefined );

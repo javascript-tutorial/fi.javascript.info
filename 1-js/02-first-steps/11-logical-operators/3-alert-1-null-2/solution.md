@@ -1,4 +1,4 @@
-The answer: `null`, because it's the first falsy value from the list.
+Vastaus: `null`, koska se on listan ensimmäinen epätodeksi tulkittava arvo.
 
 ```js run
 alert(1 && null && 2);

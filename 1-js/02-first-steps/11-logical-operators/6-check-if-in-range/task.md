@@ -2,8 +2,8 @@ importance: 3
 
 ---
 
-# Check the range between
+# Tarkista, onko arvo välillä
 
-Write an `if` condition to check that `age` is between `14` and `90` inclusively.
+Kirjoita `if`-ehto, joka tarkistaa, että `age` on välillä `14`–`90` päätepisteet mukaan lukien.
 
-"Inclusively" means that `age` can reach the edges `14` or `90`.
+"Päätepisteet mukaan lukien" tarkoittaa, että `age` voi olla myös täsmälleen `14` tai `90`.

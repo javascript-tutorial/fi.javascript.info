@@ -1,10 +1,10 @@
-The first variant:
+Ensimmäinen versio:
 
 ```js
 if (!(age >= 14 && age <= 90))
 ```
 
-The second variant:
+Toinen versio:
 
 ```js
 if (age < 14 || age > 90)

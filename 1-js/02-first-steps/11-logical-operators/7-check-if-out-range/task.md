@@ -2,8 +2,8 @@ importance: 3
 
 ---
 
-# Check the range outside
+# Tarkista, onko arvo välin ulkopuolella
 
-Write an `if` condition to check that `age` is NOT between `14` and `90` inclusively.
+Kirjoita `if`-ehto, joka tarkistaa, että `age` EI ole välillä `14`–`90` päätepisteet mukaan lukien.
 
-Create two variants: the first one using NOT `!`, the second one -- without it.
+Tee kaksi versiota: ensimmäinen NOT-operaattorilla `!` ja toinen ilman sitä.

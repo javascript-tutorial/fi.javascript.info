@@ -1,10 +1,10 @@
-The answer: `1`, and then `undefined`.
+Vastaus: `1` ja sitten `undefined`.
 
 ```js run
 alert( alert(1) && alert(2) );
 ```
 
-The call to `alert` returns `undefined` (it just shows a message, so there's no meaningful return).
+Funktion `alert` kutsu palauttaa `undefined` (se vain näyttää viestin, joten sillä ei ole mielekästä paluuarvoa).
 
-Because of that, `&&` evaluates the left operand (outputs `1`), and immediately stops, because `undefined` is a falsy value. And `&&` looks for a falsy value and returns it, so it's done.
+Siksi `&&` käy läpi vasemman operandin (tulostaa `1`) ja lopettaa heti, koska `undefined` on epätodeksi tulkittava arvo. `&&` etsii epätodeksi tulkittavaa arvoa ja palauttaa sen, joten se on valmis.
 

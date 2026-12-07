@@ -1,4 +1,4 @@
-The answer is `2`, that's the first truthy value.
+Vastaus on `2`, koska se on ensimmäinen todeksi tulkittava arvo.
 
 ```js run
 alert( null || 2 || undefined );
