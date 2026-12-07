@@ -1,5 +1,5 @@
-The answer is:
+Vastaus on:
 
-- `a = 4` (multiplied by 2)
-- `x = 5` (calculated as 1 + 4)
+- `a = 4` (kerrottu 2:lla)
+- `x = 5` (laskettu 1 + 4)
 

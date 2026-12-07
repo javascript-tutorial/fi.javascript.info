@@ -2,9 +2,9 @@ importance: 5
 
 ---
 
-# The postfix and prefix forms
+# Jälkiliite- ja etuliitemuoto
 
-What are the final values of all variables `a`, `b`, `c` and `d` after the code below?
+Mitkä ovat muuttujien `a`, `b`, `c` ja `d` lopulliset arvot alla olevan koodin jälkeen?
 
 ```js
 let a = 1, b = 1;

@@ -2,9 +2,9 @@ importance: 5
 
 ---
 
-# Type conversions
+# Tyyppimuunnokset
 
-What are results of these expressions?
+Mitkä ovat näiden lausekkeiden tulokset?
 
 ```js no-beautify
 "" + 1 + 0
@@ -23,4 +23,4 @@ undefined + 1
 " \t \n" - 2
 ```
 
-Think well, write down and then compare with the answer.
+Mieti tarkkaan, kirjoita vastaukset muistiin ja vertaa niitä sitten ratkaisuun.

@@ -2,17 +2,17 @@ importance: 5
 
 ---
 
-# Fix the addition
+# Korjaa yhteenlasku
 
-Here's a code that asks the user for two numbers and shows their sum.
+Tässä on koodi, joka kysyy käyttäjältä kaksi lukua ja näyttää niiden summan.
 
-It works incorrectly. The output in the example below is `12` (for default prompt values).
+Se toimii väärin. Alla olevan esimerkin tuloste on `12` (kehotteiden oletusarvoilla).
 
-Why? Fix it. The result should be `3`.
+Miksi? Korjaa koodi. Tuloksen pitäisi olla `3`.
 
 ```js run
-let a = prompt("First number?", 1);
-let b = prompt("Second number?", 2);
+let a = prompt("Ensimmäinen luku?", 1);
+let b = prompt("Toinen luku?", 2);
 
 alert(a + b); // 12
 ```
