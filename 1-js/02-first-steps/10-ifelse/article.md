@@ -1,117 +1,117 @@
-# Conditional branching: if, '?'
+# Ehdollinen haarautuminen: if, '?'
 
-Sometimes, we need to perform different actions based on different conditions.
+Joskus meidän täytyy tehdä eri asioita eri ehtojen mukaan.
 
-To do that, we can use the `if` statement and the conditional operator `?`, that's also called a "question mark" operator.
+Siihen voimme käyttää `if`-lausetta ja ehto-operaattoria `?`, jota kutsutaan myös "kysymysmerkkioperaattoriksi".
 
-## The "if" statement
+## Lause "if"
 
-The `if(...)` statement evaluates a condition in parentheses and, if the result is `true`, executes a block of code.
+Lause `if(...)` tarkistaa suluissa olevan ehdon, ja jos tulos on `true`, se suorittaa koodilohkon.
 
-For example:
+Esimerkiksi:
 
 ```js run
-let year = prompt('In which year was ECMAScript-2015 specification published?', '');
+let year = prompt('Minä vuonna ECMAScript-2015-määrittely julkaistiin?', '');
 
 *!*
-if (year == 2015) alert( 'You are right!' );
+if (year == 2015) alert( 'Olet oikeassa!' );
 */!*
 ```
 
-In the example above, the condition is a simple equality check (`year == 2015`), but it can be much more complex.
+Yllä olevassa esimerkissä ehto on yksinkertainen yhtäsuuruuden tarkistus (`year == 2015`), mutta se voi olla paljon monimutkaisempikin.
 
-If we want to execute more than one statement, we have to wrap our code block inside curly braces:
+Jos haluamme suorittaa useamman kuin yhden lauseen, koodilohko täytyy kirjoittaa aaltosulkeiden sisään:
 
 ```js
 if (year == 2015) {
-  alert( "That's correct!" );
-  alert( "You're so smart!" );
+  alert( "Aivan oikein!" );
+  alert( "Olet tosi fiksu!" );
 }
 ```
 
-We recommend wrapping your code block with curly braces `{}` every time you use an `if` statement, even if there is only one statement to execute. Doing so improves readability.
+Suosittelemme kirjoittamaan koodilohkon aaltosulkeiden `{}` sisään aina, kun käytät `if`-lausetta, vaikka suoritettavana olisi vain yksi lause. Se tekee koodista helppolukuisemman.
 
-## Boolean conversion
+## Muunnos totuusarvoksi
 
-The `if (…)` statement evaluates the expression in its parentheses and converts the result to a boolean.
+Lause `if (…)` laskee suluissa olevan lausekkeen arvon ja muuntaa tuloksen totuusarvoksi.
 
-Let's recall the conversion rules from the chapter <info:type-conversions>:
+Kerrataan muunnossäännöt kappaleesta <info:type-conversions>:
 
-- A number `0`, an empty string `""`, `null`, `undefined`, and `NaN` all become `false`. Because of that they are called "falsy" values.
-- Other values become `true`, so they are called "truthy".
+- Luku `0`, tyhjä merkkijono `""`, `null`, `undefined` ja `NaN` muuttuvat kaikki arvoksi `false`. Siksi niitä kutsutaan "epätodeksi tulkittaviksi" (engl. falsy) arvoiksi.
+- Muut arvot muuttuvat arvoksi `true`, joten niitä kutsutaan "todeksi tulkittaviksi" (engl. truthy).
 
-So, the code under this condition would never execute:
+Tämän ehdon alla olevaa koodia ei siis suoritettaisi koskaan:
 
 ```js
-if (0) { // 0 is falsy
+if (0) { // 0 tulkitaan epätodeksi
   ...
 }
 ```
 
-...and inside this condition -- it always will:
+...ja tämän ehdon sisällä oleva suoritetaan aina:
 
 ```js
-if (1) { // 1 is truthy
+if (1) { // 1 tulkitaan todeksi
   ...
 }
 ```
 
-We can also pass a pre-evaluated boolean value to `if`, like this:
+Voimme myös antaa `if`-lauseelle valmiiksi lasketun totuusarvon, esimerkiksi näin:
 
 ```js
-let cond = (year == 2015); // equality evaluates to true or false
+let cond = (year == 2015); // yhtäsuuruusvertailun tulos on true tai false
 
 if (cond) {
   ...
 }
 ```
 
-## The "else" clause
+## Haara "else"
 
-The `if` statement may contain an optional `else` block. It executes when the condition is falsy.
+Lauseessa `if` voi olla valinnainen `else`-lohko. Se suoritetaan, kun ehto tulkitaan epätodeksi.
 
-For example:
+Esimerkiksi:
 ```js run
-let year = prompt('In which year was the ECMAScript-2015 specification published?', '');
+let year = prompt('Minä vuonna ECMAScript-2015-määrittely julkaistiin?', '');
 
 if (year == 2015) {
-  alert( 'You guessed it right!' );
+  alert( 'Arvasit oikein!' );
 } else {
-  alert( 'How can you be so wrong?' ); // any value except 2015
+  alert( 'Miten voit olla noin väärässä?' ); // mikä tahansa arvo paitsi 2015
 }
 ```
 
-## Several conditions: "else if"
+## Useita ehtoja: "else if"
 
-Sometimes, we'd like to test several variants of a condition. The `else if` clause lets us do that.
+Joskus haluamme tarkistaa ehdosta useita vaihtoehtoja. Haara `else if` mahdollistaa sen.
 
-For example:
+Esimerkiksi:
 
 ```js run
-let year = prompt('In which year was the ECMAScript-2015 specification published?', '');
+let year = prompt('Minä vuonna ECMAScript-2015-määrittely julkaistiin?', '');
 
 if (year < 2015) {
-  alert( 'Too early...' );
+  alert( 'Liian aikaisin...' );
 } else if (year > 2015) {
-  alert( 'Too late' );
+  alert( 'Liian myöhään' );
 } else {
-  alert( 'Exactly!' );
+  alert( 'Juuri niin!' );
 }
 ```
 
-In the code above, JavaScript first checks `year < 2015`. If that is falsy, it goes to the next condition `year > 2015`. If that is also falsy, it shows the last `alert`.
+Yllä olevassa koodissa JavaScript tarkistaa ensin ehdon `year < 2015`. Jos se tulkitaan epätodeksi, siirrytään seuraavaan ehtoon `year > 2015`. Jos sekin tulkitaan epätodeksi, näytetään viimeinen `alert`.
 
-There can be more `else if` blocks. The final `else` is optional.
+`else if` -lohkoja voi olla useampiakin. Viimeinen `else` on valinnainen.
 
-## Conditional operator '?'
+## Ehto-operaattori '?'
 
-Sometimes, we need to assign a variable depending on a condition.
+Joskus meidän täytyy sijoittaa muuttujaan arvo jonkin ehdon mukaan.
 
-For instance:
+Esimerkiksi:
 
 ```js run no-beautify
 let accessAllowed;
-let age = prompt('How old are you?', '');
+let age = prompt('Kuinka vanha olet?', '');
 
 *!*
 if (age > 18) {
@@ -124,116 +124,116 @@ if (age > 18) {
 alert(accessAllowed);
 ```
 
-The so-called "conditional" or "question mark" operator lets us do that in a shorter and simpler way.
+Niin sanottu "ehto-operaattori" eli "kysymysmerkkioperaattori" mahdollistaa saman lyhyemmin ja yksinkertaisemmin.
 
-The operator is represented by a question mark `?`. Sometimes it's called "ternary", because the operator has three operands. It is actually the one and only operator in JavaScript which has that many.
+Operaattoria merkitään kysymysmerkillä `?`. Sitä kutsutaan joskus "ternääriseksi" eli kolmipaikkaiseksi, koska operaattorilla on kolme operandia. Se on itse asiassa JavaScriptin ainoa operaattori, jolla on niin monta.
 
-The syntax is:
+Syntaksi on:
 ```js
 let result = condition ? value1 : value2;
 ```
 
-The `condition` is evaluated: if it's truthy then `value1` is returned, otherwise -- `value2`.
+Ehto `condition` tarkistetaan: jos se tulkitaan todeksi, palautetaan `value1`, muuten -- `value2`.
 
-For example:
+Esimerkiksi:
 
 ```js
 let accessAllowed = (age > 18) ? true : false;
 ```
 
-Technically, we can omit the parentheses around `age > 18`. The question mark operator has a low precedence, so it executes after the comparison `>`.
+Teknisesti voimme jättää sulkeet pois lausekkeen `age > 18` ympäriltä. Kysymysmerkkioperaattorilla on matala etusija, joten se suoritetaan vertailun `>` jälkeen.
 
-This example will do the same thing as the previous one:
+Tämä esimerkki tekee saman kuin edellinen:
 
 ```js
-// the comparison operator "age > 18" executes first anyway
-// (no need to wrap it into parentheses)
+// vertailuoperaattori "age > 18" suoritetaan joka tapauksessa ensin
+// (sitä ei tarvitse kirjoittaa sulkeisiin)
 let accessAllowed = age > 18 ? true : false;
 ```
 
-But parentheses make the code more readable, so we recommend using them.
+Sulkeet tekevät koodista kuitenkin helppolukuisemman, joten suosittelemme käyttämään niitä.
 
 ````smart
-In the example above, you can avoid using the question mark operator because the comparison itself returns `true/false`:
+Yllä olevassa esimerkissä kysymysmerkkioperaattorin voi jättää kokonaan pois, koska vertailu itsessään palauttaa arvon `true/false`:
 
 ```js
-// the same
+// sama asia
 let accessAllowed = age > 18;
 ```
 ````
 
-## Multiple '?'
+## Useita '?'-operaattoreita
 
-A sequence of question mark operators `?` can return a value that depends on more than one condition.
+Peräkkäiset kysymysmerkkioperaattorit `?` voivat palauttaa arvon, joka riippuu useammasta kuin yhdestä ehdosta.
 
-For instance:
+Esimerkiksi:
 ```js run
-let age = prompt('age?', 18);
+let age = prompt('ikä?', 18);
 
-let message = (age < 3) ? 'Hi, baby!' :
-  (age < 18) ? 'Hello!' :
-  (age < 100) ? 'Greetings!' :
-  'What an unusual age!';
+let message = (age < 3) ? 'Hei, vauva!' :
+  (age < 18) ? 'Terve!' :
+  (age < 100) ? 'Tervehdys!' :
+  'Onpa epätavallinen ikä!';
 
 alert( message );
 ```
 
-It may be difficult at first to grasp what's going on. But after a closer look, we can see that it's just an ordinary sequence of tests:
+Aluksi voi olla vaikea hahmottaa, mitä tapahtuu. Tarkemmin katsottuna huomaamme kuitenkin, että kyseessä on vain tavallinen sarja tarkistuksia:
 
-1. The first question mark checks whether `age < 3`.
-2. If true -- it returns `'Hi, baby!'`. Otherwise, it continues to the expression after the colon ":", checking `age < 18`.
-3. If that's true -- it returns `'Hello!'`. Otherwise, it continues to the expression after the next colon ":", checking `age < 100`.
-4. If that's true -- it returns `'Greetings!'`. Otherwise, it continues to the expression after the last colon ":", returning `'What an unusual age!'`.
+1. Ensimmäinen kysymysmerkki tarkistaa, onko `age < 3`.
+2. Jos on -- se palauttaa `'Hei, vauva!'`. Muuten se jatkaa kaksoispisteen ":" jälkeiseen lausekkeeseen ja tarkistaa, onko `age < 18`.
+3. Jos on -- se palauttaa `'Terve!'`. Muuten se jatkaa seuraavan kaksoispisteen ":" jälkeiseen lausekkeeseen ja tarkistaa, onko `age < 100`.
+4. Jos on -- se palauttaa `'Tervehdys!'`. Muuten se jatkaa viimeisen kaksoispisteen ":" jälkeiseen lausekkeeseen ja palauttaa `'Onpa epätavallinen ikä!'`.
 
-Here's how this looks using `if..else`:
+Näin sama näyttää `if..else`-rakenteella:
 
 ```js
 if (age < 3) {
-  message = 'Hi, baby!';
+  message = 'Hei, vauva!';
 } else if (age < 18) {
-  message = 'Hello!';
+  message = 'Terve!';
 } else if (age < 100) {
-  message = 'Greetings!';
+  message = 'Tervehdys!';
 } else {
-  message = 'What an unusual age!';
+  message = 'Onpa epätavallinen ikä!';
 }
 ```
 
-## Non-traditional use of '?'
+## '?':n epätavallinen käyttö
 
-Sometimes the question mark `?` is used as a replacement for `if`:
+Joskus kysymysmerkkiä `?` käytetään `if`-lauseen korvikkeena:
 
 ```js run no-beautify
-let company = prompt('Which company created JavaScript?', '');
+let company = prompt('Mikä yritys loi JavaScriptin?', '');
 
 *!*
 (company == 'Netscape') ?
-   alert('Right!') : alert('Wrong.');
+   alert('Oikein!') : alert('Väärin.');
 */!*
 ```
 
-Depending on the condition `company == 'Netscape'`, either the first or the second expression after the `?` gets executed and shows an alert.
+Ehdon `company == 'Netscape'` mukaan suoritetaan joko ensimmäinen tai toinen `?`:n jälkeinen lauseke, ja se näyttää ilmoituksen.
 
-We don't assign a result to a variable here. Instead, we execute different code depending on the condition.
+Tässä emme sijoita tulosta muuttujaan, vaan suoritamme eri koodia ehdon mukaan.
 
-**It's not recommended to use the question mark operator in this way.**
+**Kysymysmerkkioperaattoria ei suositella käytettäväksi tällä tavalla.**
 
-The notation is shorter than the equivalent `if` statement, which appeals to some programmers. But it is less readable.
+Merkintätapa on lyhyempi kuin vastaava `if`-lause, mikä vetoaa joihinkin ohjelmoijiin. Se on kuitenkin vaikeampilukuinen.
 
-Here is the same code using `if` for comparison:
+Tässä on vertailun vuoksi sama koodi `if`-lauseella:
 
 ```js run no-beautify
-let company = prompt('Which company created JavaScript?', '');
+let company = prompt('Mikä yritys loi JavaScriptin?', '');
 
 *!*
 if (company == 'Netscape') {
-  alert('Right!');
+  alert('Oikein!');
 } else {
-  alert('Wrong.');
+  alert('Väärin.');
 }
 */!*
 ```
 
-Our eyes scan the code vertically. Code blocks which span several lines are easier to understand than a long, horizontal instruction set.
+Silmämme lukevat koodia pystysuunnassa. Useammalle riville jakautuvat koodilohkot on helpompi ymmärtää kuin pitkä, vaakasuora käskyjono.
 
-The purpose of the question mark operator `?` is to return one value or another depending on its condition. Please use it for exactly that. Use `if` when you need to execute different branches of code.
+Kysymysmerkkioperaattorin `?` tarkoitus on palauttaa jompikumpi arvo ehdon mukaan. Käytä sitä juuri siihen. Käytä `if`-lausetta, kun haluat suorittaa eri koodihaaroja.

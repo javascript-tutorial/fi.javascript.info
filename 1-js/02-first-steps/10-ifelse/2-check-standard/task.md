@@ -2,11 +2,11 @@ importance: 2
 
 ---
 
-# The name of JavaScript
+# JavaScriptin nimi
 
-Using the `if..else` construct, write the code which asks: 'What is the "official" name of JavaScript?'
+Kirjoita `if..else`-rakennetta käyttäen koodi, joka kysyy: 'Mikä on JavaScriptin "virallinen" nimi?'
 
-If the visitor enters "ECMAScript", then output "Right!", otherwise -- output: "You don't know? ECMAScript!"
+Jos vierailija kirjoittaa "ECMAScript", tulosta "Oikein!", muuten tulosta: "Etkö tiedä? ECMAScript!"
 
 ![](ifelse_task2.svg)
 

@@ -2,21 +2,21 @@ importance: 5
 
 ---
 
-# Rewrite 'if..else' into '?'
+# Muuta 'if..else' muotoon '?'
 
-Rewrite `if..else` using multiple ternary operators `'?'`.
+Kirjoita `if..else` uudelleen käyttämällä useita ehto-operaattoreita `'?'`.
 
-For readability, it's recommended to split the code into multiple lines.
+Luettavuuden vuoksi koodi kannattaa jakaa useammalle riville.
 
 ```js
 let message;
 
 if (login == 'Employee') {
-  message = 'Hello';
+  message = 'Hei';
 } else if (login == 'Director') {
-  message = 'Greetings';
+  message = 'Tervehdys';
 } else if (login == '') {
-  message = 'No login';
+  message = 'Ei tunnusta';
 } else {
   message = '';
 }

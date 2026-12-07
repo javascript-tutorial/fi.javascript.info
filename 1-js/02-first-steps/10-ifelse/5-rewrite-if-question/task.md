@@ -2,16 +2,16 @@ importance: 5
 
 ---
 
-# Rewrite 'if' into '?'
+# Muuta 'if' muotoon '?'
 
-Rewrite this `if` using the conditional operator `'?'`:
+Kirjoita tämä `if`-lause uudelleen ehto-operaattorilla `'?'`:
 
 ```js
 let result;
 
 if (a + b < 4) {
-  result = 'Below';
+  result = 'Alle';
 } else {
-  result = 'Over';
+  result = 'Yli';
 }
 ```

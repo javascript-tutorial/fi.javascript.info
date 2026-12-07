@@ -2,13 +2,13 @@ importance: 5
 
 ---
 
-# if (a string with zero)
+# if (merkkijono, jossa on nolla)
 
-Will `alert` be shown?
+Näytetäänkö `alert`?
 
 ```js
 if ("0") {
-  alert( 'Hello' );
+  alert( 'Hei' );
 }
 ```
 
