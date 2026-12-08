@@ -1,0 +1,51 @@
+ifelse_task2.svg:
+  "Begin":
+    text: "Alku"
+    position: "center"
+  "Other":
+    text: "Muu"
+    position: "center"
+  "You don't know?":
+    text: "Etkö tiedä?"
+    position: "center"
+  "Right!":
+    text: "Oikein!"
+    position: "center"
+  "What's the":
+    text: "Mikä on"
+    position: "center"
+  "“official” name of":
+    text: "JavaScriptin"
+    position: "center"
+  "JavaScript?":
+    text: "“virallinen” nimi?"
+    position: "center"
+
+ifelse_task.svg:
+  "Begin":
+    text: "Alku"
+    position: "center"
+  "Canceled":
+    text: "Peruttu"
+    position: "center"
+  "Welcome!":
+    text: "Tervetuloa!"
+    position: "center"
+  "I don't know you":
+    text: "En tunne sinua"
+    position: "center"
+  "Wrong password":
+    text: "Väärä salasana"
+    position: "center"
+  "Who's there?":
+    text: "Kuka siellä?"
+    position: "center"
+  "Password?":
+    text: "Salasana?"
+    position: "center"
+  "Cancel":
+    text: "Peru"
+    position: "center"
+  "Other":
+    text: "Muu"
+    position: "center"
