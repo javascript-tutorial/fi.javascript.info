@@ -1,94 +1,94 @@
-# Nullish coalescing operator '??'
+# Nullish coalescing ‑operaattori '??'
 
 [recent browser="new"]
 
-The nullish coalescing operator is written as two question marks `??`.
+Nullish coalescing ‑operaattori kirjoitetaan kahdella kysymysmerkillä `??`.
 
-As it treats `null` and `undefined` similarly, we'll use a special term here, in this article. For brevity, we'll say that a value is "defined" when it's neither `null` nor `undefined`.
+Koska se käsittelee arvoja `null` ja `undefined` samalla tavalla, käytämme tässä artikkelissa erityistä termiä. Sanomme lyhyyden vuoksi, että arvo on "määritelty", kun se ei ole `null` eikä `undefined`.
 
-The result of `a ?? b` is:
-- if `a` is defined, then `a`,
-- if `a` isn't defined, then `b`.
+Lausekkeen `a ?? b` tulos on:
+- `a`, jos `a` on määritelty,
+- `b`, jos `a` ei ole määritelty.
 
-In other words, `??` returns the first argument if it's not `null/undefined`. Otherwise, the second one.
+Toisin sanoen `??` palauttaa ensimmäisen argumentin, jos se ei ole `null/undefined`. Muuten se palauttaa toisen.
 
-The nullish coalescing operator isn't anything completely new. It's just a nice syntax to get the first "defined" value of the two.
+Nullish coalescing ‑operaattori ei ole mitään täysin uutta. Se on vain kätevä syntaksi, jolla saadaan kahdesta arvosta ensimmäinen "määritelty".
 
-We can rewrite `result = a ?? b` using the operators that we already know, like this:
+Voimme kirjoittaa lausekkeen `result = a ?? b` myös jo tuntemillamme operaattoreilla, näin:
 
 ```js
 result = (a !== null && a !== undefined) ? a : b;
 ```
 
-Now it should be absolutely clear what `??` does. Let's see where it helps.
+Nyt pitäisi olla täysin selvää, mitä `??` tekee. Katsotaan, missä siitä on hyötyä.
 
-The common use case for `??` is to provide a default value.
+Tavallisin käyttötarkoitus `??`-operaattorille on oletusarvon antaminen.
 
-For example, here we show `user` if its value isn't `null/undefined`, otherwise `Anonymous`:
+Tässä esimerkiksi näytetään muuttujan `user` arvo, jos se ei ole `null/undefined`, ja muuten teksti `Anonyymi`:
 
 ```js run
 let user;
 
-alert(user ?? "Anonymous"); // Anonymous (user is undefined)
+alert(user ?? "Anonyymi"); // Anonyymi (user on undefined)
 ```
 
-Here's the example with `user` assigned to a name:
+Tässä on esimerkki, jossa muuttujaan `user` on sijoitettu nimi:
 
 ```js run
 let user = "John";
 
-alert(user ?? "Anonymous"); // John (user is not null/undefined)
+alert(user ?? "Anonyymi"); // John (user ei ole null/undefined)
 ```
 
-We can also use a sequence of `??` to select the first value from a list that isn't `null/undefined`.
+Voimme myös käyttää peräkkäisiä `??`-operaattoreita ja valita listasta ensimmäisen arvon, joka ei ole `null/undefined`.
 
-Let's say we have a user's data in variables `firstName`, `lastName` or `nickName`. All of them may be not defined, if the user decided not to fill in the corresponding values.
+Oletetaan, että käyttäjän tiedot ovat muuttujissa `firstName`, `lastName` tai `nickName`. Mikään niistä ei välttämättä ole määritelty, jos käyttäjä on päättänyt jättää vastaavat tiedot täyttämättä.
 
-We'd like to display the user name using one of these variables, or show "Anonymous" if all of them are `null/undefined`.
+Haluamme näyttää käyttäjän nimen jostakin näistä muuttujista tai tekstin "Anonyymi", jos ne kaikki ovat `null/undefined`.
 
-Let's use the `??` operator for that:
+Käytetään siihen `??`-operaattoria:
 
 ```js run
 let firstName = null;
 let lastName = null;
 let nickName = "Supercoder";
 
-// shows the first defined value:
+// näyttää ensimmäisen määritellyn arvon:
 *!*
-alert(firstName ?? lastName ?? nickName ?? "Anonymous"); // Supercoder
+alert(firstName ?? lastName ?? nickName ?? "Anonyymi"); // Supercoder
 */!*
 ```
 
-## Comparison with ||
+## Vertailu operaattoriin ||
 
-The OR `||` operator can be used in the same way as `??`, as it was described in the [previous chapter](info:logical-operators#or-finds-the-first-truthy-value).
+OR-operaattoria `||` voi käyttää samalla tavalla kuin `??`-operaattoria, kuten [edellisessä luvussa](info:logical-operators#or-finds-the-first-truthy-value) kerrottiin.
 
-For example, in the code above we could replace `??` with `||` and still get the same result:
+Yllä olevassa koodissa voisimme esimerkiksi vaihtaa `??`-operaattorien tilalle `||`-operaattorit ja saisimme silti saman tuloksen:
 
 ```js run
 let firstName = null;
 let lastName = null;
 let nickName = "Supercoder";
 
-// shows the first truthy value:
+// näyttää ensimmäisen todeksi tulkittavan arvon:
 *!*
-alert(firstName || lastName || nickName || "Anonymous"); // Supercoder
+alert(firstName || lastName || nickName || "Anonyymi"); // Supercoder
 */!*
 ```
 
-Historically, the OR `||` operator was there first. It's been there since the beginning of JavaScript, so developers were using it for such purposes for a long time.
+OR-operaattori `||` oli historiallisesti olemassa ensin. Se on ollut mukana JavaScriptin alusta asti, joten kehittäjät käyttivät sitä tällaisiin tarkoituksiin pitkään.
 
-On the other hand, the nullish coalescing operator `??` was added to JavaScript only recently, and the reason for that was that people weren't quite happy with `||`.
+Nullish coalescing ‑operaattori `??` taas lisättiin JavaScriptiin vasta hiljattain, ja syynä oli se, etteivät ihmiset olleet aivan tyytyväisiä `||`-operaattoriin.
 
-The important difference between them is that:
-- `||` returns the first *truthy* value.
-- `??` returns the first *defined* value.
+Tärkein ero niiden välillä on tämä:
+- `||` palauttaa ensimmäisen *todeksi tulkittavan* arvon.
+- `??` palauttaa ensimmäisen *määritellyn* arvon.
 
-In other words, `||` doesn't distinguish between `false`, `0`, an empty string `""` and `null/undefined`. They are all the same -- falsy values. If any of these is the first argument of `||`, then we'll get the second argument as the result.
+Toisin sanoen `||` ei erota toisistaan arvoja `false`, `0`, tyhjä merkkijono `""` ja `null/undefined`. Ne ovat sille kaikki samanlaisia: epätodeksi tulkittavia arvoja. Jos jokin niistä on `||`-operaattorin ensimmäinen argumentti, tulokseksi saadaan toinen argumentti.
 
-In practice though, we may want to use default value only when the variable is `null/undefined`. That is, when the value is really unknown/not set.
+Käytännössä haluamme kuitenkin usein käyttää oletusarvoa vain silloin, kun muuttuja on `null/undefined`, eli kun arvo on todella tuntematon tai asettamatta.
 
-For example, consider this:
+Katsotaan esimerkiksi tätä:
 
 ```js run
 let height = 0;
@@ -97,73 +97,73 @@ alert(height || 100); // 100
 alert(height ?? 100); // 0
 ```
 
-- The `height || 100` checks `height` for being a falsy value, and it's `0`, falsy indeed.
-    - so the result of `||` is the second argument, `100`.
-- The `height ?? 100` checks `height` for being `null/undefined`, and it's not,
-    - so the result is `height` "as is", that is `0`.
+- `height || 100` tarkistaa, onko `height` epätodeksi tulkittava arvo, ja se on `0`, joka on tosiaan epätodeksi tulkittava,
+    - joten `||`-operaattorin tulos on toinen argumentti eli `100`.
+- `height ?? 100` tarkistaa, onko `height` `null` tai `undefined`, eikä se ole kumpikaan,
+    - joten tulos on `height` sellaisenaan eli `0`.
 
-In practice, the zero height is often a valid value, that shouldn't be replaced with the default. So `??` does just the right thing.
+Käytännössä nollakorkeus on usein kelvollinen arvo, jota ei pidä korvata oletusarvolla. `??` toimii siis juuri oikein.
 
-## Precedence
+## Etusija
 
-The precedence of the `??` operator is the same as `||`. They both equal `3` in the [MDN table](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_Precedence#Table).
+`??`-operaattorin etusija (engl. precedence) on sama kuin `||`-operaattorin. Molempien etusija-arvo on `3` [MDN:n taulukossa](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_Precedence#Table).
 
-That means that, just like `||`, the nullish coalescing operator `??` is evaluated before `=` and `?`, but after most other operations, such as `+`, `*`.
+Se tarkoittaa, että aivan kuten `||`, myös nullish coalescing ‑operaattori `??` lasketaan ennen operaattoreita `=` ja `?`, mutta useimpien muiden operaatioiden, kuten `+` ja `*`, jälkeen.
 
-So we may need to add parentheses in expressions like this:
+Tällaisiin lausekkeisiin voi siis olla tarpeen lisätä sulkeet:
 
 ```js run
 let height = null;
 let width = null;
 
-// important: use parentheses
+// tärkeää: käytä sulkeita
 let area = (height ?? 100) * (width ?? 50);
 
 alert(area); // 5000
 ```
 
-Otherwise, if we omit parentheses, then as `*` has the higher precedence than `??`, it would execute first, leading to incorrect results.
+Jos sulkeet jätetään pois, `*` suoritetaan ensin, koska sen etusija on korkeampi kuin `??`-operaattorin, ja tulos on väärä.
 
 ```js
-// without parentheses
+// ilman sulkeita
 let area = height ?? 100 * width ?? 50;
 
-// ...works this way (not what we want):
+// ...toimii näin (ei sitä, mitä haluamme):
 let area = height ?? (100 * width) ?? 50;
 ```
 
-### Using ?? with && or ||
+### ?? yhdessä operaattorien && ja || kanssa
 
-Due to safety reasons, JavaScript forbids using `??` together with `&&` and `||` operators, unless the precedence is explicitly specified with parentheses.
+Varmuuden vuoksi JavaScript ei salli `??`-operaattorin käyttöä yhdessä operaattorien `&&` ja `||` kanssa, ellei etusijaa ole määrätty erikseen sulkeilla.
 
-The code below triggers a syntax error:
+Alla oleva koodi aiheuttaa syntaksivirheen:
 
 ```js run
-let x = 1 && 2 ?? 3; // Syntax error
+let x = 1 && 2 ?? 3; // Syntaksivirhe
 ```
 
-The limitation is surely debatable, it was added to the language specification with the purpose to avoid programming mistakes, when people start to switch from `||` to `??`.
+Rajoitus on toki kiistanalainen. Se lisättiin kielen spesifikaatioon, jotta vältettäisiin ohjelmointivirheitä, kun kehittäjät alkavat vaihtaa `||`-operaattoreita `??`-operaattoreihin.
 
-Use explicit parentheses to work around it:
+Rajoituksen voi kiertää lisäämällä sulkeet erikseen:
 
 ```js run
 *!*
-let x = (1 && 2) ?? 3; // Works
+let x = (1 && 2) ?? 3; // Toimii
 */!*
 
 alert(x); // 2
 ```
 
-## Summary
+## Yhteenveto
 
-- The nullish coalescing operator `??` provides a short way to choose the first "defined" value from a list.
+- Nullish coalescing ‑operaattori `??` on lyhyt tapa valita listasta ensimmäinen "määritelty" arvo.
 
-    It's used to assign default values to variables:
+    Sitä käytetään oletusarvojen antamiseen muuttujille:
 
     ```js
-    // set height=100, if height is null or undefined
+    // aseta height=100, jos height on null tai undefined
     height = height ?? 100;
     ```
 
-- The operator `??` has a very low precedence, only a bit higher than `?` and `=`, so consider adding parentheses when using it in an expression.
-- It's forbidden to use it with `||` or `&&` without explicit parentheses.
+- Operaattorin `??` etusija on hyvin matala, vain hieman korkeampi kuin operaattoreilla `?` ja `=`, joten harkitse sulkeiden lisäämistä, kun käytät sitä lausekkeessa.
+- Sen käyttö operaattorien `||` tai `&&` kanssa on kielletty ilman erikseen lisättyjä sulkeita.
