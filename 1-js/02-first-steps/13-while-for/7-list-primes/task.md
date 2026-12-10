@@ -2,16 +2,16 @@ importance: 3
 
 ---
 
-# Output prime numbers
+# Tulosta alkuluvut
 
-An integer number greater than `1` is called a [prime](https://en.wikipedia.org/wiki/Prime_number) if it cannot be divided without a remainder by anything except `1` and itself.
+Lukua `1` suurempaa kokonaislukua kutsutaan [alkuluvuksi](https://fi.wikipedia.org/wiki/Alkuluku), jos se ei ole jaollinen ilman jakojäännöstä millään muulla luvulla kuin `1`:llä ja itsellään.
 
-In other words, `n > 1` is a prime if it can't be evenly divided by anything except `1` and `n`.
+Toisin sanoen `n > 1` on alkuluku, jos se ei ole tasan jaollinen millään muulla kuin `1`:llä ja `n`:llä.
 
-For example, `5` is a prime, because it cannot be divided without a remainder by `2`, `3` and `4`.
+Esimerkiksi `5` on alkuluku, koska se ei ole jaollinen ilman jakojäännöstä luvuilla `2`, `3` ja `4`.
 
-**Write the code which outputs prime numbers in the interval from `2` to `n`.**
+**Kirjoita koodi, joka tulostaa alkuluvut väliltä `2`–`n`.**
 
-For `n = 10` the result will be `2,3,5,7`.
+Kun `n = 10`, tulos on `2,3,5,7`.
 
-P.S. The code should work for any `n`, not be hard-tuned for any fixed value.
+P.S. Koodin täytyy toimia millä tahansa `n`:n arvolla, eikä se saa toimia vain jollakin tietyllä arvolla.

@@ -2,13 +2,13 @@ importance: 5
 
 ---
 
-# Replace "for" with "while"
+# Korvaa "for" "while"-silmukalla
 
-Rewrite the code changing the `for` loop to `while` without altering its behavior (the output should stay same).
+Kirjoita koodi uudelleen niin, että `for`-silmukan tilalla on `while`, eikä koodin toiminta muutu (tulosteen täytyy pysyä samana).
 
 ```js run
 for (let i = 0; i < 3; i++) {
-  alert( `number ${i}!` );
+  alert( `luku ${i}!` );
 }
 ```
 

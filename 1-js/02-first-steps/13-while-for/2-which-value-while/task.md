@@ -2,19 +2,19 @@ importance: 4
 
 ---
 
-# Which values does the while loop show?
+# Mitä arvoja while-silmukka näyttää?
 
-For every loop iteration, write down which value it outputs and then compare it with the solution.
+Kirjoita jokaisen silmukan kierroksen kohdalla ylös, minkä arvon se tulostaa, ja vertaa sitten ratkaisuun.
 
-Both loops `alert` the same values, or not?
+Näyttävätkö molemmat silmukat samat arvot vai eivät?
 
-1. The prefix form `++i`:
+1. Etuliitemuoto `++i`:
 
     ```js
     let i = 0;
     while (++i < 5) alert( i );
     ```
-2. The postfix form `i++`
+2. Jälkiliitemuoto `i++`
 
     ```js
     let i = 0;

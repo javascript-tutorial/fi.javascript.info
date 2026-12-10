@@ -1,67 +1,67 @@
-# Loops: while and for
+# Silmukat: while ja for
 
-We often need to repeat actions.
+Toimintoja täytyy usein toistaa.
 
-For example, outputting goods from a list one after another or just running the same code for each number from 1 to 10.
+Esimerkiksi listan tuotteet tulostetaan yksi kerrallaan, tai sama koodi suoritetaan jokaiselle luvulle 1:stä 10:een.
 
-*Loops* are a way to repeat the same code multiple times.
+*Silmukat* (engl. loops) ovat tapa toistaa samaa koodia useita kertoja.
 
-```smart header="The for..of and for..in loops"
-A small announcement for advanced readers.
+```smart header="Silmukat for..of ja for..in"
+Pieni huomautus kokeneemmille lukijoille.
 
-This article covers only basic loops: `while`, `do..while` and `for(..;..;..)`.
+Tässä artikkelissa käsitellään vain perussilmukat: `while`, `do..while` ja `for(..;..;..)`.
 
-If you came to this article searching for other types of loops, here are the pointers:
+Jos tulit tähän artikkeliin etsimään muita silmukkatyyppejä, tässä on vinkit:
 
-- See [for..in](info:object#forin) to loop over object properties.
-- See [for..of](info:array#loops) and [iterables](info:iterable) for looping over arrays and iterable objects.
+- Katso [for..in](info:object#forin), kun haluat käydä läpi olion ominaisuudet.
+- Katso [for..of](info:array#loops) ja [iteroitavat](info:iterable), kun haluat käydä läpi taulukoita ja iteroitavia olioita.
 
-Otherwise, please read on.
+Muussa tapauksessa lue eteenpäin.
 ```
 
-## The "while" loop
+## "while"-silmukka
 
-The `while` loop has the following syntax:
+`while`-silmukan syntaksi on seuraava:
 
 ```js
 while (condition) {
-  // code
-  // so-called "loop body"
+  // koodi
+  // niin sanottu "silmukan runko"
 }
 ```
 
-While the `condition` is truthy, the `code` from the loop body is executed.
+Niin kauan kuin ehto `condition` tulkitaan todeksi, silmukan rungon koodi suoritetaan.
 
-For instance, the loop below outputs `i` while `i < 3`:
+Esimerkiksi alla oleva silmukka tulostaa muuttujan `i`, niin kauan kuin `i < 3`:
 
 ```js run
 let i = 0;
-while (i < 3) { // shows 0, then 1, then 2
+while (i < 3) { // näyttää 0, sitten 1, sitten 2
   alert( i );
   i++;
 }
 ```
 
-A single execution of the loop body is called *an iteration*. The loop in the example above makes three iterations.
+Silmukan rungon yksittäistä suorituskertaa kutsutaan *kierrokseksi* (engl. iteration). Yllä olevan esimerkin silmukka tekee kolme kierrosta.
 
-If `i++` was missing from the example above, the loop would repeat (in theory) forever. In practice, the browser provides ways to stop such loops, and in server-side JavaScript, we can kill the process.
+Jos esimerkistä puuttuisi `i++`, silmukka toistuisi (teoriassa) ikuisesti. Käytännössä selain tarjoaa keinoja pysäyttää tällaiset silmukat, ja palvelinpuolen JavaScriptissä prosessin voi lopettaa.
 
-Any expression or variable can be a loop condition, not just comparisons: the condition is evaluated and converted to a boolean by `while`.
+Silmukan ehtona voi olla mikä tahansa lauseke tai muuttuja, ei vain vertailu: `while` laskee ehdon arvon ja muuntaa sen totuusarvoksi.
 
-For instance, a shorter way to write `while (i != 0)` is `while (i)`:
+Esimerkiksi `while (i != 0)` voidaan kirjoittaa lyhyemmin `while (i)`:
 
 ```js run
 let i = 3;
 *!*
-while (i) { // when i becomes 0, the condition becomes falsy, and the loop stops
+while (i) { // kun i:stä tulee 0, ehto tulkitaan epätodeksi ja silmukka pysähtyy
 */!*
   alert( i );
   i--;
 }
 ```
 
-````smart header="Curly braces are not required for a single-line body"
-If the loop body has a single statement, we can omit the curly braces `{…}`:
+````smart header="Yksirivinen runko ei tarvitse aaltosulkeita"
+Jos silmukan rungossa on vain yksi lause, aaltosulkeet `{…}` voi jättää pois:
 
 ```js run
 let i = 3;
@@ -71,19 +71,19 @@ while (i) alert(i--);
 ```
 ````
 
-## The "do..while" loop
+## "do..while"-silmukka
 
-The condition check can be moved *below* the loop body using the `do..while` syntax:
+Ehdon tarkistuksen voi siirtää silmukan rungon *jälkeen* käyttämällä `do..while`-syntaksia:
 
 ```js
 do {
-  // loop body
+  // silmukan runko
 } while (condition);
 ```
 
-The loop will first execute the body, then check the condition, and, while it's truthy, execute it again and again.
+Silmukka suorittaa ensin rungon, tarkistaa sitten ehdon ja suorittaa rungon yhä uudelleen niin kauan kuin ehto tulkitaan todeksi.
 
-For example:
+Esimerkiksi:
 
 ```js run
 let i = 0;
@@ -93,107 +93,107 @@ do {
 } while (i < 3);
 ```
 
-This form of syntax should only be used when you want the body of the loop to execute **at least once** regardless of the condition being truthy. Usually, the other form is preferred: `while(…) {…}`.
+Tätä syntaksia kannattaa käyttää vain silloin, kun silmukan runko halutaan suorittaa **vähintään kerran** riippumatta siitä, onko ehto tosi. Yleensä suositaan toista muotoa: `while(…) {…}`.
 
-## The "for" loop
+## "for"-silmukka
 
-The `for` loop is more complex, but it's also the most commonly used loop.
+`for`-silmukka on monimutkaisempi, mutta se on myös yleisimmin käytetty silmukka.
 
-It looks like this:
+Se näyttää tältä:
 
 ```js
 for (begin; condition; step) {
-  // ... loop body ...
+  // ... silmukan runko ...
 }
 ```
 
-Let's learn the meaning of these parts by example. The loop below runs `alert(i)` for `i` from `0` up to (but not including) `3`:
+Opetellaan osien merkitys esimerkin avulla. Alla oleva silmukka suorittaa `alert(i)`:n, kun `i` kulkee `0`:sta `3`:een (mutta ei `3`:a mukaan lukien):
 
 ```js run
-for (let i = 0; i < 3; i++) { // shows 0, then 1, then 2
+for (let i = 0; i < 3; i++) { // näyttää 0, sitten 1, sitten 2
   alert(i);
 }
 ```
 
-Let's examine the `for` statement part-by-part:
+Käydään `for`-lause läpi osa kerrallaan:
 
-| part  |          |                                                                            |
+| osa  |          |                                                                            |
 |-------|----------|----------------------------------------------------------------------------|
-| begin | `let i = 0`    | Executes once upon entering the loop.                                      |
-| condition | `i < 3`| Checked before every loop iteration. If false, the loop stops.              |
-| body | `alert(i)`| Runs again and again while the condition is truthy.                         |
-| step| `i++`      | Executes after the body on each iteration. |
+| begin (alku) | `let i = 0`    | Suoritetaan kerran silmukkaan tultaessa.                                      |
+| condition (ehto) | `i < 3`| Tarkistetaan ennen jokaista silmukan kierrosta. Jos ehto on epätosi, silmukka pysähtyy.              |
+| body (runko) | `alert(i)`| Suoritetaan yhä uudelleen niin kauan kuin ehto tulkitaan todeksi.                         |
+| step (askel) | `i++`      | Suoritetaan jokaisella kierroksella rungon jälkeen. |
 
-The general loop algorithm works like this:
+Silmukan yleinen algoritmi toimii näin:
 
 ```
-Run begin
-→ (if condition → run body and run step)
-→ (if condition → run body and run step)
-→ (if condition → run body and run step)
+Suorita begin
+→ (jos condition → suorita body ja suorita step)
+→ (jos condition → suorita body ja suorita step)
+→ (jos condition → suorita body ja suorita step)
 → ...
 ```
 
-That is, `begin` executes once, and then it iterates: after each `condition` test, `body` and `step` are executed.
+Eli `begin` suoritetaan kerran, ja sen jälkeen silmukka toistuu: jokaisen `condition`-tarkistuksen jälkeen suoritetaan `body` ja `step`.
 
-If you are new to loops, it could help to go back to the example and reproduce how it runs step-by-step on a piece of paper.
+Jos silmukat ovat sinulle uusia, esimerkki kannattaa käydä paperilla läpi vaihe vaiheelta.
 
-Here's exactly what happens in our case:
+Meidän tapauksessamme tapahtuu täsmälleen tämä:
 
 ```js
 // for (let i = 0; i < 3; i++) alert(i)
 
-// run begin
+// suorita begin
 let i = 0
-// if condition → run body and run step
+// jos condition → suorita body ja suorita step
 if (i < 3) { alert(i); i++ }
-// if condition → run body and run step
+// jos condition → suorita body ja suorita step
 if (i < 3) { alert(i); i++ }
-// if condition → run body and run step
+// jos condition → suorita body ja suorita step
 if (i < 3) { alert(i); i++ }
-// ...finish, because now i == 3
+// ...loppu, koska nyt i == 3
 ```
 
-````smart header="Inline variable declaration"
-Here, the "counter" variable `i` is declared right in the loop. This is called an "inline" variable declaration. Such variables are visible only inside the loop.
+````smart header="Muuttujan esittely silmukan sisällä"
+Tässä "laskurimuuttuja" `i` esitellään suoraan silmukassa. Tätä kutsutaan muuttujan "inline"-esittelyksi. Tällaiset muuttujat näkyvät vain silmukan sisällä.
 
 ```js run
 for (*!*let*/!* i = 0; i < 3; i++) {
   alert(i); // 0, 1, 2
 }
-alert(i); // error, no such variable
+alert(i); // virhe, muuttujaa ei ole
 ```
 
-Instead of defining a variable, we could use an existing one:
+Uuden muuttujan määrittelyn sijaan voisimme käyttää olemassa olevaa:
 
 ```js run
 let i = 0;
 
-for (i = 0; i < 3; i++) { // use an existing variable
+for (i = 0; i < 3; i++) { // käytetään olemassa olevaa muuttujaa
   alert(i); // 0, 1, 2
 }
 
-alert(i); // 3, visible, because declared outside of the loop
+alert(i); // 3, näkyy, koska esitelty silmukan ulkopuolella
 ```
 ````
 
-### Skipping parts
+### Osien pois jättäminen
 
-Any part of `for` can be skipped.
+Mikä tahansa `for`-silmukan osa voidaan jättää pois.
 
-For example, we can omit `begin` if we don't need to do anything at the loop start.
+Voimme esimerkiksi jättää pois osan `begin`, jos silmukan alussa ei tarvitse tehdä mitään.
 
-Like here:
+Kuten tässä:
 
 ```js run
-let i = 0; // we have i already declared and assigned
+let i = 0; // i on jo esitelty ja sille on sijoitettu arvo
 
-for (; i < 3; i++) { // no need for "begin"
+for (; i < 3; i++) { // "begin"-osaa ei tarvita
   alert( i ); // 0, 1, 2
 }
 ```
 
-We can also remove the `step` part:
+Voimme myös poistaa `step`-osan:
 
 ```js run
 let i = 0;
@@ -203,32 +203,32 @@ for (; i < 3;) {
 }
 ```
 
-This makes the loop identical to `while (i < 3)`.
+Silloin silmukka toimii täsmälleen kuten `while (i < 3)`.
 
-We can actually remove everything, creating an infinite loop:
+Voimme itse asiassa poistaa kaiken, jolloin syntyy päättymätön silmukka:
 
 ```js
 for (;;) {
-  // repeats without limits
+  // toistuu loputtomasti
 }
 ```
 
-Please note that the two `for` semicolons `;` must be present. Otherwise, there would be a syntax error.
+Huomaa, että `for`-silmukan kahden puolipisteen `;` täytyy olla mukana. Muuten syntyy syntaksivirhe.
 
-## Breaking the loop
+## Silmukan keskeyttäminen
 
-Normally, a loop exits when its condition becomes falsy.
+Tavallisesti silmukasta poistutaan, kun sen ehto tulkitaan epätodeksi.
 
-But we can force the exit at any time using the special `break` directive.
+Silmukasta voi kuitenkin poistua milloin tahansa erityisellä `break`-käskyllä.
 
-For example, the loop below asks the user for a series of numbers, "breaking" when no number is entered:
+Esimerkiksi alla oleva silmukka kysyy käyttäjältä lukuja ja "katkeaa", kun lukua ei syötetä:
 
 ```js run
 let sum = 0;
 
 while (true) {
 
-  let value = +prompt("Enter a number", '');
+  let value = +prompt("Syötä luku", '');
 
 *!*
   if (!value) break; // (*)
@@ -237,35 +237,35 @@ while (true) {
   sum += value;
 
 }
-alert( 'Sum: ' + sum );
+alert( 'Summa: ' + sum );
 ```
 
-The `break` directive is activated at the line `(*)` if the user enters an empty line or cancels the input. It stops the loop immediately, passing control to the first line after the loop. Namely, `alert`.
+`break`-käsky toteutuu rivillä `(*)`, jos käyttäjä syöttää tyhjän rivin tai peruu syötteen. Se pysäyttää silmukan heti ja siirtää suorituksen silmukan jälkeiselle ensimmäiselle riville, eli `alert`-kutsuun.
 
-The combination "infinite loop + `break` as needed" is great for situations when a loop's condition must be checked not in the beginning or end of the loop, but in the middle or even in several places of its body.
+Yhdistelmä "päättymätön silmukka + tarvittaessa `break`" sopii hyvin tilanteisiin, joissa silmukan ehto täytyy tarkistaa silmukan rungon keskellä tai jopa useassa kohdassa eikä sen alussa tai lopussa.
 
-## Continue to the next iteration [#continue]
+## Siirtyminen seuraavalle kierrokselle [#continue]
 
-The `continue` directive is a "lighter version" of `break`. It doesn't stop the whole loop. Instead, it stops the current iteration and forces the loop to start a new one (if the condition allows).
+`continue`-käsky on `break`-käskyn "kevyempi versio". Se ei pysäytä koko silmukkaa, vaan keskeyttää nykyisen kierroksen ja pakottaa silmukan aloittamaan uuden kierroksen (jos ehto sen sallii).
 
-We can use it if we're done with the current iteration and would like to move on to the next one.
+Voimme käyttää sitä, kun nykyinen kierros on valmis ja haluamme siirtyä seuraavaan.
 
-The loop below uses `continue` to output only odd values:
+Alla oleva silmukka tulostaa `continue`-käskyn avulla vain parittomat luvut:
 
 ```js run no-beautify
 for (let i = 0; i < 10; i++) {
 
-  // if true, skip the remaining part of the body
+  // jos ehto on tosi, ohitetaan rungon loppuosa
   *!*if (i % 2 == 0) continue;*/!*
 
-  alert(i); // 1, then 3, 5, 7, 9
+  alert(i); // 1, sitten 3, 5, 7, 9
 }
 ```
 
-For even values of `i`, the `continue` directive stops executing the body and passes control to the next iteration of `for` (with the next number). So the `alert` is only called for odd values.
+Kun `i` on parillinen, `continue`-käsky lopettaa rungon suorittamisen ja siirtää suorituksen `for`-silmukan seuraavalle kierrokselle (seuraavaan lukuun). `alert` kutsutaan siis vain parittomilla arvoilla.
 
-````smart header="The `continue` directive helps decrease nesting"
-A loop that shows odd values could look like this:
+````smart header="`continue`-käsky vähentää sisäkkäisyyttä"
+Parittomat luvut näyttävä silmukka voisi näyttää myös tältä:
 
 ```js run
 for (let i = 0; i < 10; i++) {
@@ -277,15 +277,15 @@ for (let i = 0; i < 10; i++) {
 }
 ```
 
-From a technical point of view, this is identical to the example above. Surely, we can just wrap the code in an `if` block instead of using `continue`.
+Teknisesti tämä on täysin sama kuin yllä oleva esimerkki. Voimme toki vain kääriä koodin `if`-lohkoon `continue`-käskyn sijaan.
 
-But as a side effect, this created one more level of nesting (the `alert` call inside the curly braces). If the code inside of `if` is longer than a few lines, that may decrease the overall readability.
+Sivuvaikutuksena syntyy kuitenkin yksi sisäkkäisyystaso lisää (`alert`-kutsu aaltosulkeiden sisällä). Jos `if`-lohkon sisällä on enemmän kuin muutama rivi koodia, se voi heikentää koodin luettavuutta.
 ````
 
-````warn header="No `break/continue` to the right side of '?'"
-Please note that syntax constructs that are not expressions cannot be used with the ternary operator `?`. In particular, directives such as `break/continue` aren't allowed there.
+````warn header="Ei `break/continue`-käskyjä '?'-operaattorin oikealle puolelle"
+Huomaa, että syntaksirakenteita, jotka eivät ole lausekkeita, ei voi käyttää ternäärisen operaattorin `?` kanssa. Erityisesti `break/continue`-käskyt eivät ole siinä sallittuja.
 
-For example, if we take this code:
+Jos esimerkiksi otamme tämän koodin:
 
 ```js
 if (i > 5) {
@@ -295,42 +295,42 @@ if (i > 5) {
 }
 ```
 
-...and rewrite it using a question mark:
+...ja kirjoitamme sen uudelleen kysymysmerkkiä käyttäen:
 
 ```js no-beautify
-(i > 5) ? alert(i) : *!*continue*/!*; // continue isn't allowed here
+(i > 5) ? alert(i) : *!*continue*/!*; // continue ei ole tässä sallittu
 ```
 
-...it stops working: there's a syntax error.
+...se lakkaa toimimasta: syntyy syntaksivirhe.
 
-This is just another reason not to use the question mark operator `?` instead of `if`.
+Tämä on vain yksi syy lisää olla käyttämättä kysymysmerkkioperaattoria `?` `if`-lauseen sijasta.
 ````
 
-## Labels for break/continue
+## Nimiöt break- ja continue-käskyille
 
-Sometimes we need to break out from multiple nested loops at once.
+Joskus täytyy päästä ulos useasta sisäkkäisestä silmukasta kerralla.
 
-For example, in the code below we loop over `i` and `j`, prompting for the coordinates `(i, j)` from `(0,0)` to `(2,2)`:
+Esimerkiksi alla olevassa koodissa käydään läpi muuttujat `i` ja `j` ja kysytään arvoa koordinaateille `(i, j)` väliltä `(0,0)`–`(2,2)`:
 
 ```js run no-beautify
 for (let i = 0; i < 3; i++) {
 
   for (let j = 0; j < 3; j++) {
 
-    let input = prompt(`Value at coords (${i},${j})`, '');
+    let input = prompt(`Arvo koordinaateissa (${i},${j})`, '');
 
-    // what if we want to exit from here to Done (below)?
+    // entä jos haluamme poistua tästä kohtaan Valmis (alla)?
   }
 }
 
-alert('Done!');
+alert('Valmis!');
 ```
 
-We need a way to stop the process if the user cancels the input.
+Tarvitsemme keinon pysäyttää prosessi, jos käyttäjä peruu syötteen.
 
-The ordinary `break` after `input` would only break the inner loop. That's not sufficient -- labels, come to the rescue!
+Tavallinen `break` muuttujan `input` jälkeen katkaisisi vain sisemmän silmukan. Se ei riitä, joten avuksi tulevat nimiöt!
 
-A *label* is an identifier with a colon before a loop:
+*Nimiö* (engl. label) on tunniste, jota seuraa kaksoispiste ja joka kirjoitetaan silmukan eteen:
 
 ```js
 labelName: for (...) {
@@ -338,74 +338,74 @@ labelName: for (...) {
 }
 ```
 
-The `break <labelName>` statement in the loop below breaks out to the label:
+Alla olevan silmukan lause `break <labelName>` hyppää ulos nimiöllä merkitystä silmukasta:
 
 ```js run no-beautify
 *!*outer:*/!* for (let i = 0; i < 3; i++) {
 
   for (let j = 0; j < 3; j++) {
 
-    let input = prompt(`Value at coords (${i},${j})`, '');
+    let input = prompt(`Arvo koordinaateissa (${i},${j})`, '');
 
-    // if an empty string or canceled, then break out of both loops
+    // jos syöte on tyhjä merkkijono tai se peruttiin, poistutaan molemmista silmukoista
     if (!input) *!*break outer*/!*; // (*)
 
-    // do something with the value...
+    // tehdään jotain arvolla...
   }
 }
 
-alert('Done!');
+alert('Valmis!');
 ```
 
-In the code above, `break outer` looks upwards for the label named `outer` and breaks out of that loop.
+Yllä olevassa koodissa `break outer` etsii ylöspäin nimiötä `outer` ja poistuu kyseisestä silmukasta.
 
-So the control goes straight from `(*)` to `alert('Done!')`.
+Suoritus siirtyy siis suoraan kohdasta `(*)` kohtaan `alert('Valmis!')`.
 
-We can also move the label onto a separate line:
+Nimiön voi myös siirtää omalle rivilleen:
 
 ```js no-beautify
 outer:
 for (let i = 0; i < 3; i++) { ... }
 ```
 
-The `continue` directive can also be used with a label. In this case, code execution jumps to the next iteration of the labeled loop.
+Myös `continue`-käskyä voi käyttää nimiön kanssa. Silloin suoritus siirtyy nimiöllä merkityn silmukan seuraavalle kierrokselle.
 
-````warn header="Labels do not allow to \"jump\" anywhere"
-Labels do not allow us to jump into an arbitrary place in the code.
+````warn header="Nimiöillä ei voi \"hypätä\" minne tahansa"
+Nimiöiden avulla ei voi hypätä mihin tahansa kohtaan koodia.
 
-For example, it is impossible to do this:
+Esimerkiksi tämä ei ole mahdollista:
 
 ```js
-break label; // jump to the label below (doesn't work)
+break label; // hyppää alla olevaan nimiöön (ei toimi)
 
 label: for (...)
 ```
 
-A `break` directive must be inside a code block. Technically, any labelled code block will do, e.g.:
+`break`-käskyn täytyy olla koodilohkon sisällä. Teknisesti mikä tahansa nimiöllä merkitty koodilohko kelpaa, esim.:
 
 ```js
 label: {
   // ...
-  break label; // works
+  break label; // toimii
   // ...
 }
 ```
 
-...Although, 99.9% of the time `break` is used inside loops, as we've seen in the examples above.
+...Silti 99,9 % tapauksista `break`-käskyä käytetään silmukoiden sisällä, kuten yllä olevissa esimerkeissä.
 
-A `continue` is only possible from inside a loop.
+`continue` on mahdollinen vain silmukan sisältä.
 ````
 
-## Summary
+## Yhteenveto
 
-We covered 3 types of loops:
+Kävimme läpi 3 silmukkatyyppiä:
 
-- `while` -- The condition is checked before each iteration.
-- `do..while` -- The condition is checked after each iteration.
-- `for (;;)` -- The condition is checked before each iteration, additional settings available.
+- `while`: ehto tarkistetaan ennen jokaista kierrosta.
+- `do..while`: ehto tarkistetaan jokaisen kierroksen jälkeen.
+- `for (;;)`: ehto tarkistetaan ennen jokaista kierrosta, ja käytössä on lisäasetuksia.
 
-To make an "infinite" loop, usually the `while(true)` construct is used. Such a loop, just like any other, can be stopped with the `break` directive.
+"Päättymättömään" silmukkaan käytetään yleensä rakennetta `while(true)`. Tällaisen silmukan, kuten minkä tahansa muunkin, voi pysäyttää `break`-käskyllä.
 
-If we don't want to do anything in the current iteration and would like to forward to the next one, we can use the `continue` directive.
+Jos nykyisellä kierroksella ei haluta tehdä mitään ja halutaan siirtyä seuraavalle, voidaan käyttää `continue`-käskyä.
 
-`break/continue` support labels before the loop. A label is the only way for `break/continue` to escape a nested loop to go to an outer one.
+`break/continue` tukevat silmukan edessä olevia nimiöitä. Nimiö on ainoa tapa, jolla `break/continue` pääsee sisäkkäisestä silmukasta ulompaan silmukkaan.

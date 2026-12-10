@@ -1,4 +1,4 @@
-The answer: `1`.
+Vastaus: `1`.
 
 ```js run
 let i = 3;
@@ -8,18 +8,18 @@ while (i) {
 }
 ```
 
-Every loop iteration decreases `i` by `1`. The check `while(i)` stops the loop when `i = 0`.
+Jokainen silmukan kierros vähentää muuttujaa `i` yhdellä. Tarkistus `while(i)` pysäyttää silmukan, kun `i = 0`.
 
-Hence, the steps of the loop form the following sequence ("loop unrolled"):
+Silmukan vaiheet muodostavat siis seuraavan sarjan ("silmukka purettuna"):
 
 ```js
 let i = 3;
 
-alert(i--); // shows 3, decreases i to 2
+alert(i--); // näyttää 3, vähentää i:n arvoon 2
 
-alert(i--) // shows 2, decreases i to 1
+alert(i--) // näyttää 2, vähentää i:n arvoon 1
 
-alert(i--) // shows 1, decreases i to 0
+alert(i--) // näyttää 1, vähentää i:n arvoon 0
 
-// done, while(i) check stops the loop
+// valmis, while(i)-tarkistus pysäyttää silmukan
 ```

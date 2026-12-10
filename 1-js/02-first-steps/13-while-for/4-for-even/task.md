@@ -2,8 +2,8 @@ importance: 5
 
 ---
 
-# Output even numbers in the loop
+# Tulosta parilliset luvut silmukassa
 
-Use the `for` loop to output even numbers from `2` to `10`.
+Tulosta `for`-silmukan avulla parilliset luvut `2`–`10`.
 
 [demo]

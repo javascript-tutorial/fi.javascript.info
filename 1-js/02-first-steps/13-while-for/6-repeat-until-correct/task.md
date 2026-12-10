@@ -2,12 +2,12 @@ importance: 5
 
 ---
 
-# Repeat until the input is correct
+# Toista, kunnes syöte on oikein
 
-Write a loop which prompts for a number greater than `100`. If the visitor enters another number -- ask them to input again.
+Kirjoita silmukka, joka pyytää lukua, joka on suurempi kuin `100`. Jos vierailija syöttää jonkin muun luvun, pyydä häntä syöttämään uudelleen.
 
-The loop must ask for a number until either the visitor enters a number greater than `100` or cancels the input/enters an empty line.
+Silmukan täytyy pyytää lukua, kunnes vierailija joko syöttää luvun, joka on suurempi kuin `100`, tai peruu syötteen tai syöttää tyhjän rivin.
 
-Here we can assume that the visitor only inputs numbers. There's no need to implement a special handling for a non-numeric input in this task.
+Tässä voidaan olettaa, että vierailija syöttää vain lukuja. Tässä tehtävässä ei tarvitse käsitellä erikseen syötteitä, jotka eivät ole lukuja.
 
 [demo]

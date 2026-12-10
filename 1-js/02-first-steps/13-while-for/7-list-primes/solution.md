@@ -1,29 +1,29 @@
-There are many algorithms for this task.
+Tähän tehtävään on monta algoritmia.
 
-Let's use a nested loop:
+Käytetään sisäkkäisiä silmukoita:
 
 ```js
-For each i in the interval {
-  check if i has a divisor from 1..i
-  if yes => the value is not a prime
-  if no => the value is a prime, show it
+Jokaiselle i:lle välillä {
+  tarkista, onko i:llä jakajaa väliltä 1..i
+  jos on => arvo ei ole alkuluku
+  jos ei => arvo on alkuluku, näytä se
 }
 ```
 
-The code using a label:
+Koodi nimiötä käyttäen:
 
 ```js run
 let n = 10;
 
 nextPrime:
-for (let i = 2; i <= n; i++) { // for each i...
+for (let i = 2; i <= n; i++) { // jokaiselle i:lle...
 
-  for (let j = 2; j < i; j++) { // look for a divisor..
-    if (i % j == 0) continue nextPrime; // not a prime, go next i
+  for (let j = 2; j < i; j++) { // etsitään jakajaa..
+    if (i % j == 0) continue nextPrime; // ei alkuluku, siirrytään seuraavaan i:hin
   }
 
-  alert( i ); // a prime
+  alert( i ); // alkuluku
 }
 ```
 
-There's a lot of space to optimize it. For instance, we could look for the divisors from `2` to square root of `i`. But anyway, if we want to be really efficient for large intervals, we need to change the approach and rely on advanced maths and complex algorithms like [Quadratic sieve](https://en.wikipedia.org/wiki/Quadratic_sieve), [General number field sieve](https://en.wikipedia.org/wiki/General_number_field_sieve) etc.
+Optimoitavaa on paljon. Voisimme esimerkiksi etsiä jakajia vain väliltä `2`–`i`:n neliöjuuri. Jos haluamme olla todella tehokkaita suurilla väleillä, täytyy kuitenkin vaihtaa lähestymistapaa ja turvautua edistyneeseen matematiikkaan ja monimutkaisiin algoritmeihin, kuten [neliöseula](https://en.wikipedia.org/wiki/Quadratic_sieve), [yleinen lukukuntaseula](https://fi.wikipedia.org/wiki/Yleinen_lukukuntaseula) jne.

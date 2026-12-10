@@ -1,30 +1,30 @@
-The task demonstrates how postfix/prefix forms can lead to different results when used in comparisons.
+Tehtävä näyttää, miten jälkiliite- ja etuliitemuoto voivat johtaa eri tuloksiin, kun niitä käytetään vertailuissa.
 
-1. **From 1 to 4**
+1. **Arvot 1–4**
 
     ```js run
     let i = 0;
     while (++i < 5) alert( i );
     ```
 
-    The first value is `i = 1`, because `++i` first increments `i` and then returns the new value. So the first comparison is `1 < 5` and the `alert` shows `1`.
+    Ensimmäinen arvo on `i = 1`, koska `++i` ensin kasvattaa muuttujaa `i` ja palauttaa sitten uuden arvon. Ensimmäinen vertailu on siis `1 < 5`, ja `alert` näyttää `1`.
 
-    Then follow `2, 3, 4…` -- the values show up one after another. The comparison always uses the incremented value, because `++` is before the variable.
+    Sen jälkeen tulevat `2, 3, 4…`: arvot näkyvät yksi toisensa jälkeen. Vertailussa käytetään aina kasvatettua arvoa, koska `++` on muuttujan edessä.
 
-    Finally, `i = 4` is incremented to `5`, the comparison `while(5 < 5)` fails, and the loop stops. So `5` is not shown.
-2. **From 1 to 5**
+    Lopuksi `i = 4` kasvatetaan arvoon `5`, vertailu `while(5 < 5)` ei toteudu, ja silmukka pysähtyy. Arvoa `5` ei siis näytetä.
+2. **Arvot 1–5**
 
     ```js run
     let i = 0;
     while (i++ < 5) alert( i );
     ```
 
-    The first value is again `i = 1`. The postfix form of `i++` increments `i` and then returns the *old* value, so the comparison `i++ < 5` will use `i = 0` (contrary to `++i < 5`).
+    Ensimmäinen arvo on taas `i = 1`. Jälkiliitemuoto `i++` kasvattaa muuttujaa `i` ja palauttaa sitten *vanhan* arvon, joten vertailussa `i++ < 5` käytetään arvoa `i = 0` (toisin kuin vertailussa `++i < 5`).
 
-    But the `alert` call is separate. It's another statement which executes after the increment and the comparison. So it gets the current `i = 1`.
+    `alert`-kutsu on kuitenkin erillinen. Se on toinen lause, joka suoritetaan kasvatuksen ja vertailun jälkeen. Se saa siis nykyisen arvon `i = 1`.
 
-    Then follow `2, 3, 4…`
+    Sen jälkeen tulevat `2, 3, 4…`
 
-    Let's stop on `i = 4`. The prefix form `++i` would increment it and use `5` in the comparison. But here we have the postfix form `i++`. So it increments `i` to `5`, but returns the old value. Hence the comparison is actually `while(4 < 5)` -- true, and the control goes on to `alert`.
+    Pysähdytään kohtaan `i = 4`. Etuliitemuoto `++i` kasvattaisi arvoa ja käyttäisi vertailussa arvoa `5`. Tässä on kuitenkin jälkiliitemuoto `i++`. Se kasvattaa muuttujan `i` arvoon `5`, mutta palauttaa vanhan arvon. Vertailu on siis itse asiassa `while(4 < 5)`, joka on tosi, ja suoritus jatkuu `alert`-kutsuun.
 
-    The value `i = 5` is the last one, because on the next step `while(5 < 5)` is false.
+    Arvo `i = 5` on viimeinen, koska seuraavassa vaiheessa `while(5 < 5)` on epätosi.
