@@ -2,18 +2,18 @@ importance: 4
 
 ---
 
-# Which values get shown by the "for" loop?
+# Mitä arvoja "for"-silmukka näyttää?
 
-For each loop write down which values it is going to show. Then compare with the answer.
+Kirjoita kunkin silmukan kohdalla ylös, mitkä arvot se näyttää. Vertaa sitten vastaukseen.
 
-Both loops `alert` same values or not?
+Näyttävätkö molemmat silmukat samat arvot vai eivät?
 
-1. The postfix form:
+1. Jälkiliitemuoto:
 
     ```js
     for (let i = 0; i < 5; i++) alert( i );
     ```
-2. The prefix form:
+2. Etuliitemuoto:
 
     ```js
     for (let i = 0; i < 5; ++i) alert( i );

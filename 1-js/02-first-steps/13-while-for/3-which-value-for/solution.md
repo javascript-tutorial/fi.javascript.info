@@ -1,4 +1,4 @@
-**The answer: from `0` to `4` in both cases.**
+**Vastaus: arvot `0`–`4` molemmissa tapauksissa.**
 
 ```js run
 for (let i = 0; i < 5; ++i) alert( i );
@@ -6,12 +6,12 @@ for (let i = 0; i < 5; ++i) alert( i );
 for (let i = 0; i < 5; i++) alert( i );
 ```
 
-That can be easily deducted from the algorithm of `for`:
+Sen voi helposti päätellä `for`-silmukan algoritmista:
 
-1. Execute once `i = 0` before everything (begin).
-2. Check the condition `i < 5`
-3. If `true` -- execute the loop body `alert(i)`, and then `i++`
+1. Suoritetaan kerran `i = 0` ennen kaikkea muuta (begin).
+2. Tarkistetaan ehto `i < 5`
+3. Jos `true`, suoritetaan silmukan runko `alert(i)` ja sitten `i++`
 
-The increment `i++` is separated from the condition check (2). That's just another statement.
+Kasvatus `i++` on erillään ehdon tarkistuksesta (2). Se on vain yksi lause muiden joukossa.
 
-The value returned by the increment is not used here, so there's no difference between `i++` and `++i`.
+Kasvatuksen palauttamaa arvoa ei käytetä tässä, joten `i++`:n ja `++i`:n välillä ei ole eroa.

@@ -2,9 +2,9 @@ importance: 3
 
 ---
 
-# Last loop value
+# Silmukan viimeinen arvo
 
-What is the last value alerted by this code? Why?
+Mikä on viimeinen arvo, jonka tämä koodi näyttää alert-ikkunassa? Miksi?
 
 ```js
 let i = 3;

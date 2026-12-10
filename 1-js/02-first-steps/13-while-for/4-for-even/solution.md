@@ -8,4 +8,4 @@ for (let i = 2; i <= 10; i++) {
 }
 ```
 
-We use the "modulo" operator `%` to get the remainder and check for the evenness here.
+Käytämme jakojäännösoperaattoria `%` (engl. modulo) jakojäännöksen laskemiseen ja tarkistamme sen avulla, onko luku parillinen.
